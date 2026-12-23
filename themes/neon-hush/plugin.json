@@ -3,7 +3,7 @@
   "kind": "theme",
   "key": "neon-hush",
   "name": "霓虹禁语",
-  "version": "1.1.0",
+  "version": "1.1.2",
   "description": "赛博科技主题：黑紫夜色里浮着霓虹洋红与电光青，环绕文字在「嘘」声里明灭，深色玻璃面板像一台醒着的终端。",
   "author": "Kiwi",
   "icon": "palette",
@@ -28,7 +28,11 @@
       "text.subtle": "#7c7499",
       "text.faint": "#565070",
       "accent": "#ff2ed1",
-      "accent.foreground": "#190016"
+      "accent.foreground": "#190016",
+      "status.success": "#3dffa2",
+      "status.warning": "#ffd166",
+      "status.danger": "#ff4d6d",
+      "status.info": "#35e6ff"
     },
     "background": {
       "image": "assets/background.webp",

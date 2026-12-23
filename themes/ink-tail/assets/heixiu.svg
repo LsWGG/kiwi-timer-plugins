@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="黑咻">
+  <path d="M32 7 C45 7 56 18 56 33 C56 48 46 58 32 58 C18 58 8 48 8 33 C8 18 19 7 32 7 Z" fill="#0b0d12"/>
+  <circle cx="23" cy="32" r="7.5" fill="#fdfcff"/>
+  <circle cx="41" cy="32" r="7.5" fill="#fdfcff"/>
+  <circle cx="24" cy="33" r="2.6" fill="#0b0d12"/>
+  <circle cx="40" cy="33" r="2.6" fill="#0b0d12"/>
+  <path d="M30 43 L34 43 L32 46 Z" fill="#45c4c0"/>
+</svg>

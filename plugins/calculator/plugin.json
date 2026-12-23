@@ -1,0 +1,28 @@
+{
+  "manifest_version": 1,
+  "kind": "component",
+  "key": "calculator",
+  "name": "计算器",
+  "version": "1.0.0",
+  "description": "支持四则运算、括号、幂、百分号与常用函数的计算器，保留计算历史，可置顶为全局浮窗。",
+  "author": "Kiwi",
+  "icon": "hash",
+  "homepage": "",
+  "entry": "index.js",
+  "style": "style.css",
+  "blocks": [
+    {
+      "type": "calculator",
+      "label": "计算器",
+      "icon": "hash",
+      "description": "支持公式计算与历史记录，点击历史可回填输入框，可置顶为跨页面浮窗",
+      "category": "效率",
+      "default_props": {
+        "expression": "",
+        "history": []
+      },
+      "pinnable": true
+    }
+  ],
+  "settings": []
+}

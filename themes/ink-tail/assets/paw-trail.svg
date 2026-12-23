@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" role="img" aria-label="雪地爪印足迹">
+  <defs>
+    <g id="paw">
+      <ellipse cx="32" cy="43" rx="16" ry="13" fill="#15181f"/>
+      <ellipse cx="15" cy="27" rx="5.5" ry="8.5" transform="rotate(-18 15 27)" fill="#15181f"/>
+      <ellipse cx="25" cy="17" rx="5.5" ry="9" transform="rotate(-7 25 17)" fill="#15181f"/>
+      <ellipse cx="39" cy="17" rx="5.5" ry="9" transform="rotate(7 39 17)" fill="#15181f"/>
+      <ellipse cx="49" cy="27" rx="5.5" ry="8.5" transform="rotate(18 49 27)" fill="#15181f"/>
+    </g>
+  </defs>
+  <use href="#paw" transform="translate(14 282) rotate(-18 32 32) scale(1)"/>
+  <use href="#paw" transform="translate(84 236) rotate(12 32 32) scale(0.92)"/>
+  <use href="#paw" transform="translate(144 184) rotate(-8 32 32) scale(0.88)"/>
+  <use href="#paw" transform="translate(198 128) rotate(14 32 32) scale(0.82)"/>
+  <use href="#paw" transform="translate(242 66) rotate(-6 32 32) scale(0.78)"/>
+</svg>

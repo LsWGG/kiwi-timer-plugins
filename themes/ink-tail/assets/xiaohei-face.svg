@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="雪落墨尾 · 黑猫印记">
+  <path d="M74 112 C44 92 24 64 28 38 C30 22 44 14 58 20" fill="none" stroke="#0b0d12" stroke-width="18" stroke-linecap="round"/>
+  <path d="M60 96 L52 52 C51 46 56 44 61 47 L94 62 Z" fill="#0b0d12"/>
+  <path d="M180 96 L188 52 C189 46 184 44 179 47 L146 62 Z" fill="#0b0d12"/>
+  <path d="M66 84 L60 62 L82 68 Z" fill="#bbf2a6"/>
+  <path d="M120 56 C160 56 192 82 197 122 C202 162 170 196 120 199 C70 196 38 162 43 122 C48 82 80 56 120 56 Z" fill="#0b0d12"/>
+  <ellipse cx="95" cy="128" rx="38" ry="43" transform="rotate(-5 95 128)" fill="#fdfcff"/>
+  <ellipse cx="156" cy="123" rx="34" ry="39" transform="rotate(-6 156 123)" fill="#fdfcff"/>
+  <circle cx="99" cy="136" r="10" fill="#0b0d12"/>
+  <circle cx="154" cy="128" r="9" fill="#0b0d12"/>
+  <path d="M122 166 L134 166 L128 174 Z" fill="#45c4c0"/>
+</svg>

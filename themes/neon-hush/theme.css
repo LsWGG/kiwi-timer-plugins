@@ -361,13 +361,219 @@ html[data-kiwi-theme='neon-hush'] .kiwi-editor .ProseMirror :not(pre) > code {
   color: #8df1ff;
 }
 
-/* 代码块保留用户选择的语法配色，只补洋红描边与轻微辉光。 */
+/* 浅色语法主题保留用户选择；深色语法主题补一套霓虹终端配色。
+   基础 pre 的正文色继承 --theme-border，在深色主题里接近背景色，
+   纯文本代码会几乎不可读，所以这里必须给深色代码块一个明确的正文色。 */
 html[data-kiwi-theme='neon-hush'] .kiwi-editor .ProseMirror pre {
   border: 1px solid rgb(255 46 209 / 0.25);
   border-radius: 12px;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.04),
     0 0 26px -18px rgb(255 46 209 / 0.6);
+}
+
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre {
+  border-color: rgb(255 46 209 / 0.28);
+  background:
+    radial-gradient(circle at 100% 0%, rgb(255 46 209 / 0.08), transparent 44%),
+    radial-gradient(circle at 0% 100%, rgb(33 230 255 / 0.06), transparent 46%),
+    linear-gradient(135deg, #070610 0%, #0b0718 58%, #080912 100%);
+  color: #d9d3f2;
+  box-shadow:
+    inset 0 0 0 1px rgb(33 230 255 / 0.05),
+    inset 0 1px 0 rgb(255 255 255 / 0.04),
+    0 0 30px -20px rgb(255 46 209 / 0.6);
+}
+
+/* 深色代码块语法色：洋红关键字、电光青函数、薄荷字符串、琥珀数字。 */
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-comment,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-quote {
+  color: #8f88ab;
+  font-style: italic;
+}
+
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-keyword,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-selector-tag,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-literal,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-section,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-doctag {
+  color: #ff7ad9;
+}
+
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-string,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-regexp,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-addition,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-attribute {
+  color: #7ef0c8;
+}
+
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-number,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-selector-attr,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-selector-pseudo,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-variable,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-template-variable {
+  color: #ffcf7a;
+}
+
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-title,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-title.function_,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-function
+  .hljs-title {
+  color: #6fe7ff;
+}
+
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-attr,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-property {
+  color: #ffb38a;
+}
+
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-built_in,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-type,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-symbol,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-bullet,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-meta {
+  color: #b9a4ff;
+}
+
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-name,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-tag,
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-deletion {
+  color: #ff8aa6;
+}
+
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-emphasis {
+  font-style: italic;
+}
+
+html[data-kiwi-theme='neon-hush']
+  .kiwi-editor.code-theme-dark
+  .ProseMirror
+  pre
+  .hljs-strong {
+  font-weight: 600;
 }
 
 /* ---------- 表格 ---------- */

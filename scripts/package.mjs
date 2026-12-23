@@ -23,8 +23,8 @@ const REQUIRED_FILES = ['plugin.json', 'index.js']
 const OPTIONAL_FILES = ['style.css', 'README.md']
 const THEME_REQUIRED_FILES = ['plugin.json']
 const THEME_OPTIONAL_FILES = ['theme.css', 'README.md']
-// 当前两个计时器以跨页面使用为核心场景；后续新增插件可按区块自行决定是否置顶。
-const PINNABLE_REQUIRED_KEYS = new Set(['pomodoro', 'countdown'])
+// 计时器与计算器都以跨页面使用为核心场景；后续新增插件可按区块自行决定是否置顶。
+const PINNABLE_REQUIRED_KEYS = new Set(['pomodoro', 'countdown', 'calculator'])
 const MAX_SCRIPT_BYTES = 2 * 1024 * 1024
 const MAX_STYLE_BYTES = 512 * 1024
 const MAX_MANIFEST_BYTES = 1024 * 1024
@@ -52,6 +52,10 @@ const THEME_COLOR_KEYS = new Set([
   'text.faint',
   'accent',
   'accent.foreground',
+  'status.success',
+  'status.warning',
+  'status.danger',
+  'status.info',
 ])
 const VIDEO_EXTENSIONS = new Set(['.mp4', '.webm', '.ogv', '.ogg', '.mov'])
 const ASSET_EXTENSIONS = new Set([

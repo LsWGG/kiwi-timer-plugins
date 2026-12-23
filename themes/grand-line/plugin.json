@@ -3,7 +3,7 @@
   "kind": "theme",
   "key": "grand-line",
   "name": "伟大航路",
-  "version": "1.0.4",
+  "version": "1.0.6",
   "description": "海贼王高定主题：WANTED 悬赏令报头、草帽骷髅旗、贝里悬赏金与航海罗盘；新闻纸暖白、朱红、宝藏金与海图青。",
   "author": "Kiwi",
   "icon": "palette",
@@ -28,7 +28,11 @@
       "text.subtle": "#7d6e58",
       "text.faint": "#ab9c82",
       "accent": "#b02a1c",
-      "accent.foreground": "#fff8e8"
+      "accent.foreground": "#fff8e8",
+      "status.success": "#1f7a4d",
+      "status.warning": "#8f6000",
+      "status.danger": "#9e1b10",
+      "status.info": "#1f628c"
     },
     "background": {
       "image": "assets/background.webp",

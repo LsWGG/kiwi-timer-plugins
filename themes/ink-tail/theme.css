@@ -1,0 +1,2303 @@
+/* ==========================================================================
+   雪落墨尾 · Ink Tail
+   罗小黑冬季高定主题 —— 淡紫雪原 × 墨黑猫影 × 薄荷耳尖 × 单线平涂
+   --------------------------------------------------------------------------
+   设计来源：用户提供的冬季动态壁纸「罗小黑」。从画面取色：
+   雪原 #f3f3ff / 阴影 #dfe4f5 / 深影 #b1bcd3 / 墨黑 #0b0d12 /
+   耳内薄荷 #bbf2a6 / 鼻尖青绿 #2d98ab。
+   色彩令牌由主题引擎写入，主面板 alpha 一律直接取
+   --theme-surface-opacity，毛玻璃一律 blur(var(--theme-surface-blur))。
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Quicksand';
+  src: url('assets/quicksand.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ink Tail Serif';
+  src: url('assets/cormorant-garamond-italic.woff2') format('woff2');
+  font-weight: 500 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+html[data-kiwi-theme='ink-tail'] {
+  --it-ink: #0b0d12;
+  --it-ink-soft: #15181f;
+  --it-snow: #f3f3ff;
+  --it-snow-deep: #dfe4f5;
+  --it-shadow: #b1bcd3;
+  --it-mint: #bbf2a6;
+  --it-mint-soft: rgb(187 242 166 / 0.16);
+  --it-teal: #2d98ab;
+  --it-jade: #2a7365;
+  --it-jade-soft: rgb(42 115 101 / 0.12);
+  --it-line: #d3daf0;
+  --it-line-strong: #aeb9d6;
+  --it-hard: 3px 3px 0 rgb(11 13 18 / 0.08);
+  --it-soft: 0 24px 48px -38px rgb(35 48 85 / 0.45);
+  --it-radius: max(14px, var(--theme-radius));
+}
+
+/* ---------- 基础：雪原、墨色、落雪 ---------- */
+
+html[data-kiwi-theme='ink-tail'] body {
+  background-color: rgb(var(--theme-app));
+  color: rgb(var(--theme-text-primary));
+  scrollbar-color: rgb(var(--it-jade) / 0.55) rgb(var(--theme-surface-muted) / 0.7);
+}
+
+html[data-kiwi-theme='ink-tail'] ::selection {
+  background: rgb(187 242 166 / 0.55);
+  color: var(--it-ink);
+}
+
+html[data-kiwi-theme='ink-tail'] :focus-visible {
+  outline-color: rgb(var(--theme-accent) / 0.7);
+}
+
+html[data-kiwi-theme='ink-tail'] :is(h1, h2, h3) {
+  font-family: var(--theme-font-heading, 'Quicksand'), 'Noto Sans CJK SC', sans-serif;
+}
+
+/* 落雪：固定在壁纸之上、面板之下；两层不同大小的雪点，180px 位移无缝循环。 */
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-bg='true'] body::after {
+  inset: -180px 0 0 0;
+  background-color: rgb(255 255 255 / 0.02);
+  background-image:
+    radial-gradient(circle at 18% 22%, rgb(255 255 255 / 0.95) 0 1.7px, transparent 2.4px),
+    radial-gradient(circle at 68% 58%, rgb(255 255 255 / 0.82) 0 1.3px, transparent 2px),
+    radial-gradient(circle at 38% 84%, rgb(255 255 255 / 0.68) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 22% 34%, rgb(255 255 255 / 0.78) 0 1.3px, transparent 1.9px),
+    radial-gradient(circle at 74% 78%, rgb(255 255 255 / 0.62) 0 1px, transparent 1.6px);
+  background-size: 180px 180px, 180px 180px, 180px 180px, 90px 90px, 90px 90px;
+  background-repeat: repeat;
+  animation: ink-tail-snow 42s linear infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+@keyframes ink-tail-snow {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 180px, 0);
+  }
+}
+
+/* ---------- 面板：雪面玻璃与墨线硬投影 ---------- */
+
+html[data-kiwi-theme='ink-tail'] :is(.kiwi-card, .glass, .glass-strong, .sidebar-glass) {
+  border-color: rgb(var(--theme-border) / 0.95);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 20px 40px -36px rgb(35 48 85 / 0.4);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-card {
+  background-color: rgb(var(--theme-surface) / var(--theme-surface-opacity));
+  border: 1px solid rgb(var(--theme-border) / 0.95);
+  border-radius: var(--it-radius);
+  box-shadow: var(--it-hard), var(--it-soft);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-card:hover {
+  border-color: rgb(var(--theme-accent) / 0.55);
+  box-shadow:
+    2px 2px 0 rgb(11 13 18 / 0.1),
+    0 26px 50px -38px rgb(35 48 85 / 0.5);
+  transform: translateY(-1px);
+}
+
+html[data-kiwi-theme='ink-tail'] nav.sidebar-glass {
+  position: relative;
+  background-color: rgb(var(--theme-surface) / var(--theme-surface-opacity));
+  border-right: 1px solid rgb(var(--theme-border) / 0.9);
+  box-shadow:
+    inset -1px 0 0 rgb(255 255 255 / 0.45),
+    12px 0 32px -30px rgb(35 48 85 / 0.38);
+  backdrop-filter: blur(var(--theme-surface-blur));
+  -webkit-backdrop-filter: blur(var(--theme-surface-blur));
+}
+
+html[data-kiwi-theme='ink-tail'] nav.sidebar-glass::after {
+  content: '';
+  position: absolute;
+  right: -8px;
+  bottom: 58px;
+  width: 98px;
+  height: 98px;
+  background: url('assets/xiaohei-face.svg') center / contain no-repeat;
+  opacity: 0.075;
+  pointer-events: none;
+}
+
+html[data-kiwi-theme='ink-tail'] aside.sidebar-glass {
+  background-color: rgb(var(--theme-surface) / var(--theme-surface-opacity));
+  border-right: 1px solid rgb(var(--theme-border) / 0.9);
+  box-shadow:
+    inset 1px 0 0 rgb(255 255 255 / 0.4),
+    12px 0 32px -30px rgb(35 48 85 / 0.34);
+  backdrop-filter: blur(var(--theme-surface-blur));
+  -webkit-backdrop-filter: blur(var(--theme-surface-blur));
+}
+
+html[data-kiwi-theme='ink-tail'] header.h-14 {
+  background-color: rgb(var(--theme-surface) / var(--theme-surface-opacity));
+  border-bottom: 1px solid rgb(var(--theme-border) / 0.85);
+  box-shadow: 0 12px 30px -28px rgb(35 48 85 / 0.45);
+  backdrop-filter: blur(var(--theme-surface-blur));
+  -webkit-backdrop-filter: blur(var(--theme-surface-blur));
+}
+
+html[data-kiwi-theme='ink-tail'] header.h-14 > div.absolute.top-0 {
+  background: linear-gradient(
+    90deg,
+    transparent 2%,
+    rgb(11 13 18 / 0.4) 18%,
+    rgb(187 242 166 / 0.95) 48%,
+    rgb(42 115 101 / 0.65) 72%,
+    transparent 98%
+  );
+}
+
+html[data-kiwi-theme='ink-tail'] section header.h-11 {
+  background-color: rgb(var(--theme-surface) / var(--theme-surface-opacity));
+  border-bottom: 1px solid rgb(var(--theme-border) / 0.85);
+  backdrop-filter: blur(var(--theme-surface-blur));
+  -webkit-backdrop-filter: blur(var(--theme-surface-blur));
+}
+
+html[data-kiwi-theme='ink-tail'] aside.sidebar-glass > div.h-12 {
+  border-bottom-color: rgb(var(--theme-border) / 0.9);
+}
+
+html[data-kiwi-theme='ink-tail'] :is(.page-wrap, .page-wrap-slim) {
+  position: relative;
+  border: 1px solid rgb(var(--theme-border) / 0.55);
+  border-radius: 20px;
+  /* 页面外框不再叠一层大面积底色；动态壁纸从卡片之间透出来，卡片自身才是毛玻璃。 */
+  background-color: transparent !important;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ---------- 侧栏：薄荷选中态与猫咪剪影 ---------- */
+
+html[data-kiwi-theme='ink-tail'] .sidebar-glass a {
+  border-radius: 12px;
+}
+
+html[data-kiwi-theme='ink-tail'] .sidebar-glass a:hover {
+  background-color: rgb(187 242 166 / 0.14);
+  color: var(--it-ink-soft);
+}
+
+html[data-kiwi-theme='ink-tail'] .sidebar-glass a [class*='from-kiwi-100'] {
+  background-image: linear-gradient(
+    90deg,
+    rgb(187 242 166 / 0.54),
+    rgb(187 242 166 / 0.08)
+  );
+  box-shadow: inset 2px 0 0 var(--it-ink);
+}
+
+html[data-kiwi-theme='ink-tail'] .sidebar-glass [class*='text-kiwi-600'],
+html[data-kiwi-theme='ink-tail'] .sidebar-glass [class*='text-kiwi-700'],
+html[data-kiwi-theme='ink-tail'] .sidebar-glass [class*='text-kiwi-800'] {
+  color: var(--it-ink-soft) !important;
+}
+
+html[data-kiwi-theme='ink-tail'] .sidebar-glass a:hover [class*='hover:text-slate-600'],
+html[data-kiwi-theme='ink-tail'] .sidebar-glass a:hover [class*='hover:text-slate-700'] {
+  color: var(--it-ink-soft);
+}
+
+html[data-kiwi-theme='ink-tail'] nav.sidebar-glass .mt-auto button {
+  border-radius: 10px;
+  color: rgb(var(--theme-text-muted));
+}
+
+html[data-kiwi-theme='ink-tail'] nav.sidebar-glass .mt-auto button:hover {
+  background-color: rgb(187 242 166 / 0.16);
+  color: var(--it-ink-soft);
+}
+
+html[data-kiwi-theme='ink-tail'] .tree-row {
+  border-radius: 10px;
+  color: rgb(var(--theme-text-secondary));
+}
+
+html[data-kiwi-theme='ink-tail'] .tree-row:hover {
+  background-color: rgb(187 242 166 / 0.13) !important;
+  color: var(--it-ink-soft);
+}
+
+html[data-kiwi-theme='ink-tail'] .tree-row[class*='bg-kiwi-100'] {
+  background-color: transparent !important;
+  background-image: linear-gradient(
+    90deg,
+    rgb(187 242 166 / 0.52),
+    rgb(255 255 255 / 0.08)
+  );
+  color: var(--it-ink-soft) !important;
+  box-shadow: inset 2px 0 0 var(--it-ink);
+}
+
+html[data-kiwi-theme='ink-tail'] .tree-row[class*='bg-orange-50'] {
+  background-color: transparent !important;
+  background-image: linear-gradient(
+    90deg,
+    rgb(187 242 166 / 0.3),
+    rgb(187 242 166 / 0.02)
+  );
+  color: var(--it-ink-soft) !important;
+}
+
+html[data-kiwi-theme='ink-tail'] .tree-row button[class*='!text-orange-400'] {
+  color: rgb(var(--theme-accent)) !important;
+}
+
+html[data-kiwi-theme='ink-tail'] .tree-row [class*='text-kiwi-800'] {
+  color: var(--it-ink-soft) !important;
+}
+
+html[data-kiwi-theme='ink-tail'] aside.sidebar-glass input {
+  border-color: rgb(var(--theme-border) / 0.9);
+  border-radius: 10px;
+  background-color: rgb(var(--theme-surface) / 0.86);
+  color: rgb(var(--theme-text-primary));
+}
+
+html[data-kiwi-theme='ink-tail'] aside.sidebar-glass input:focus {
+  border-color: rgb(var(--theme-accent) / 0.65);
+  box-shadow: 0 0 0 3px rgb(42 115 101 / 0.12);
+  outline: none;
+}
+
+/* ---------- 按钮：墨线、硬投影与薄荷反馈 ---------- */
+
+html[data-kiwi-theme='ink-tail'] .kiwi-btn-primary {
+  border: 1px solid rgb(var(--theme-accent) / 0.9);
+  border-radius: 12px;
+  background-color: rgb(var(--theme-accent));
+  color: rgb(var(--theme-accent-foreground));
+  box-shadow: 0 2px 0 rgb(11 13 18 / 0.18);
+  font-weight: 600;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-btn-primary:hover {
+  background-color: rgb(var(--theme-accent));
+  box-shadow:
+    inset 0 0 0 100px rgb(11 13 18 / 0.08),
+    0 2px 0 rgb(11 13 18 / 0.18);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-btn-secondary {
+  border: 1px solid rgb(var(--theme-border-strong) / 0.9);
+  border-radius: 12px;
+  background-color: rgb(var(--theme-surface) / 0.92);
+  color: rgb(var(--theme-text-secondary));
+  box-shadow: 0 2px 0 rgb(11 13 18 / 0.06);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-btn-secondary:hover {
+  border-color: rgb(var(--theme-accent) / 0.65);
+  background-color: rgb(187 242 166 / 0.18);
+  color: var(--it-ink-soft);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-btn-ghost {
+  border-radius: 12px;
+  color: rgb(var(--theme-text-secondary));
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-btn-ghost:hover {
+  background-color: rgb(187 242 166 / 0.16);
+  color: var(--it-ink-soft);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-btn-danger {
+  border: 1px solid rgb(var(--theme-status-danger, 166 58 82) / 0.75);
+  border-radius: 12px;
+  background-color: rgb(var(--theme-status-danger, 166 58 82));
+  color: #fff8fa;
+  box-shadow: 0 2px 0 rgb(11 13 18 / 0.14);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-btn-danger:hover {
+  box-shadow:
+    inset 0 0 0 100px rgb(11 13 18 / 0.1),
+    0 2px 0 rgb(11 13 18 / 0.14);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-toolbar button:hover,
+html[data-kiwi-theme='ink-tail'] .kiwi-toolbar .btn:hover {
+  background-color: rgb(187 242 166 / 0.16);
+  color: var(--it-ink-soft);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-toolbar [class*='bg-kiwi-100'] {
+  background-color: rgb(187 242 166 / 0.3);
+  color: var(--it-ink-soft);
+}
+
+html[data-kiwi-theme='ink-tail'] .view-switch {
+  border: 1px solid rgb(var(--theme-border) / 0.9);
+  border-radius: 12px;
+  background-color: rgb(var(--theme-surface) / 0.72);
+}
+
+html[data-kiwi-theme='ink-tail'] .view-switch-btn {
+  border-radius: 9px;
+  color: rgb(var(--theme-text-muted));
+}
+
+html[data-kiwi-theme='ink-tail'] .view-switch-btn.is-active {
+  background-color: var(--it-ink);
+  color: #fdfcff;
+  box-shadow: 0 2px 0 rgb(11 13 18 / 0.12);
+}
+
+html[data-kiwi-theme='ink-tail'] .section-mark {
+  background: var(--it-ink);
+}
+
+html[data-kiwi-theme='ink-tail'] .accent-icon {
+  background: rgb(187 242 166 / 0.2);
+  color: rgb(var(--theme-accent));
+}
+
+html[data-kiwi-theme='ink-tail'] .accent-icon-strong {
+  background: var(--it-ink);
+  color: #fdfcff;
+}
+
+html[data-kiwi-theme='ink-tail'] .accent-chip {
+  border: 1px solid rgb(var(--theme-accent) / 0.24);
+  background: rgb(187 242 166 / 0.22);
+  color: rgb(var(--theme-accent));
+}
+
+html[data-kiwi-theme='ink-tail'] .accent-blob {
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgb(187 242 166 / 0.55),
+    rgb(42 115 101 / 0.16) 60%,
+    transparent 72%
+  );
+}
+
+/* ---------- 输入框 / 表单 ---------- */
+
+html[data-kiwi-theme='ink-tail'] .kiwi-input {
+  border-color: rgb(var(--theme-border) / 0.95);
+  border-radius: 12px;
+  background-color: rgb(var(--theme-surface) / 0.9);
+  color: rgb(var(--theme-text-primary));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-input:hover {
+  border-color: rgb(var(--theme-border-strong) / 0.9);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-input:focus,
+html[data-kiwi-theme='ink-tail'] body textarea:focus,
+html[data-kiwi-theme='ink-tail'] body select:focus {
+  border-color: rgb(var(--theme-accent) / 0.65);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(42 115 101 / 0.12);
+}
+
+html[data-kiwi-theme='ink-tail'] input::placeholder,
+html[data-kiwi-theme='ink-tail'] textarea::placeholder {
+  color: rgb(var(--theme-text-subtle));
+}
+
+html[data-kiwi-theme='ink-tail'] :is(input[type='checkbox'], input[type='radio']) {
+  accent-color: rgb(var(--theme-accent));
+}
+
+html[data-kiwi-theme='ink-tail'] input[type='range'] {
+  accent-color: rgb(var(--theme-accent));
+}
+
+html[data-kiwi-theme='ink-tail'] kbd {
+  border: 1px solid rgb(var(--theme-border-strong) / 0.8);
+  border-radius: 6px;
+  background: rgb(var(--theme-surface-muted) / 0.95);
+  color: rgb(var(--theme-text-secondary));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 2px 0 rgb(11 13 18 / 0.12);
+  padding: 1px 5px;
+}
+
+/* ---------- 浮层：菜单 / 弹窗保持可读的雪面 ---------- */
+
+html[data-kiwi-theme='ink-tail'] .kiwi-menu-panel {
+  border: 1px solid rgb(var(--theme-border-strong) / 0.8);
+  border-radius: 16px;
+  background-color: rgb(var(--theme-surface) / 0.975);
+  box-shadow:
+    0 18px 48px -22px rgb(35 48 85 / 0.45),
+    3px 3px 0 rgb(11 13 18 / 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-modal-panel {
+  position: relative;
+  border: 1px solid rgb(var(--theme-border-strong) / 0.8);
+  border-radius: 22px;
+  background-color: rgb(var(--theme-surface) / 0.98);
+  box-shadow:
+    0 40px 90px -50px rgb(35 48 85 / 0.55),
+    4px 4px 0 rgb(11 13 18 / 0.07);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-modal-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(
+    90deg,
+    var(--it-ink) 0 24%,
+    var(--it-mint) 24% 56%,
+    var(--it-jade) 56% 72%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-modal-panel::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 118px;
+  height: 118px;
+  background: url('assets/xiaohei-face.svg') center / contain no-repeat;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+html[data-kiwi-theme='ink-tail'] .el-overlay {
+  background-color: rgb(21 24 31 / 0.36);
+}
+
+html[data-kiwi-theme='ink-tail'] .el-popper.is-light {
+  border-color: rgb(var(--theme-border-strong) / 0.8);
+  background: rgb(var(--theme-surface) / 0.98);
+  color: rgb(var(--theme-text-primary));
+}
+
+html[data-kiwi-theme='ink-tail'] #kiwi-drag-handle {
+  border-radius: 8px;
+  background: var(--it-ink);
+  color: #fdfcff;
+  box-shadow: 2px 2px 0 rgb(187 242 166 / 0.5);
+}
+
+/* ---------- 编辑器：雪纸、杂志刊头与猫咪足迹 ---------- */
+
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] body .editor-canvas {
+  background-color: transparent !important;
+  background-image:
+    radial-gradient(900px 420px at 8% -10%, rgb(187 242 166 / 0.08), transparent 62%),
+    radial-gradient(820px 380px at 100% 108%, rgb(42 115 101 / 0.06), transparent 66%),
+    radial-gradient(circle at 1px 1px, rgb(var(--theme-border-strong) / 0.15) 1px, transparent 0) !important;
+  background-size: auto, auto, 18px 18px !important;
+  border-color: rgb(var(--theme-border) / 0.72) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* 编辑器滚动容器本来铺了半透明底色；去掉它，画布里的动态壁纸才透得出来。 */
+html[data-kiwi-theme='ink-tail'] div.h-full.min-w-0.flex-1.overflow-auto[class*='bg-slate-50']:has(.kiwi-editor) {
+  background-color: transparent !important;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .editor-sheet {
+  background-color: rgb(var(--theme-surface) / var(--theme-surface-opacity)) !important;
+  background-image: none !important;
+  border: 1px solid rgb(var(--theme-border) / 0.95) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.5),
+    3px 3px 0 rgb(11 13 18 / 0.08),
+    0 30px 60px -42px rgb(35 48 85 / 0.4) !important;
+  backdrop-filter: blur(var(--theme-surface-blur));
+  -webkit-backdrop-filter: blur(var(--theme-surface-blur));
+}
+
+/* 杂志刊头：Cormorant 斜体 + 左侧小黑 + 右侧爪印。 */
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .editor-sheet {
+  padding-top: 4.2rem !important;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .editor-sheet::before {
+  content: 'SNOWFIELD   ·   INK-TAIL   ·   WINTER NOTES';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  display: block;
+  height: 2.7rem;
+  padding: 0 2.6rem;
+  border-radius: 0;
+  border-bottom: 1px solid rgb(var(--theme-border) / 0.9);
+  background:
+    url('assets/xiaohei-face.svg') left 2.6rem center / 22px 22px no-repeat,
+    url('assets/paw.svg') right 2.6rem center / 14px 14px no-repeat;
+  color: rgb(var(--theme-text-muted));
+  font-family: 'Ink Tail Serif', 'Cormorant Garamond', 'Noto Serif CJK SC', serif;
+  font-size: 10.5px;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  line-height: 2.7rem;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: pre;
+  pointer-events: none;
+}
+
+/* 页脚水印：猫从右侧望向左侧的爪印足迹。 */
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .editor-sheet::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 210px;
+  background:
+    url('assets/xiaohei-face.svg') right 2.5rem bottom 2.2rem / 148px auto no-repeat,
+    url('assets/paw-trail.svg') left 2.6rem bottom 2.2rem / 124px auto no-repeat;
+  opacity: 0.055;
+  pointer-events: none;
+}
+
+/* 正文与标题 */
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror {
+  color: rgb(var(--theme-text-primary));
+  caret-color: rgb(var(--theme-accent));
+}
+
+/* 笔记标题：不在 ProseMirror 里的 h1，同样别上小黑猫印记。 */
+html[data-kiwi-theme='ink-tail'] .editor-sheet > div > h1 {
+  position: relative;
+  padding-left: 2.55rem;
+  font-family: var(--theme-font-heading, 'Quicksand'), 'Noto Sans CJK SC', sans-serif;
+  color: rgb(var(--theme-text-strong));
+  letter-spacing: -0.02em;
+}
+
+html[data-kiwi-theme='ink-tail'] .editor-sheet > div > h1::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  background: url('assets/xiaohei-face.svg') center / contain no-repeat;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror {
+  letter-spacing: 0.006em;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h1 {
+  position: relative;
+  padding-left: 2.55rem;
+  color: rgb(var(--theme-text-strong));
+  letter-spacing: -0.016em;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h1::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.01em;
+  bottom: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 0;
+  background: url('assets/xiaohei-face.svg') center / contain no-repeat;
+  box-shadow: none;
+}
+
+/* 标题系统：不是换色的竖条 + 下划线。
+   h2 是黑咻引路 + 斜体章节号 + 细墨线，h3 是雪地爪印，h4 是青绿鼻尖菱形。 */
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror {
+  counter-reset: it-chapter;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h2 {
+  position: relative;
+  counter-increment: it-chapter;
+  padding-left: 2.5rem;
+  padding-right: 2.4rem;
+  padding-bottom: 0.28rem;
+  border-bottom: 1px solid rgb(var(--theme-border-strong) / 0.55);
+  letter-spacing: -0.006em;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.04em;
+  bottom: auto;
+  width: 27px;
+  height: 27px;
+  border-radius: 0;
+  background: url('assets/heixiu.svg') center / contain no-repeat;
+  box-shadow: none;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h2::after {
+  content: counter(it-chapter, decimal-leading-zero);
+  position: absolute;
+  top: 0.16em;
+  right: 0;
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+  background: none;
+  color: rgb(var(--theme-text-subtle));
+  font-family: 'Ink Tail Serif', 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.9em;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h3 {
+  position: relative;
+  padding-left: 1.65rem;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h3::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.14em;
+  bottom: auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 0;
+  background: url('assets/paw.svg') center / contain no-repeat;
+  box-shadow: none;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h4 {
+  position: relative;
+  padding-left: 1.2rem;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h4::before {
+  content: '';
+  position: absolute;
+  left: 0.08rem;
+  top: 0.5em;
+  bottom: auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 1.5px;
+  background: var(--it-teal);
+  box-shadow: 0 0 0 2px rgb(187 242 166 / 0.5);
+  transform: rotate(45deg);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h5,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h6 {
+  padding-left: 0;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h5::before,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h6::before {
+  display: none;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h5 {
+  letter-spacing: 0.04em;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h6 {
+  letter-spacing: 0.08em;
+}
+
+/* 列表项里的标题保留列表序号结构；装饰改为墨 / 青瓷细线，不再回落到默认紫。 */
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror li > h1:first-child::after,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror li > h2:first-child::after {
+  background: linear-gradient(180deg, var(--it-ink), var(--it-jade));
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror li > h3:first-child::after {
+  background: var(--it-teal);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror li > h4:first-child::after {
+  background: var(--it-mint);
+  box-shadow: 0 0 0 1px rgb(11 13 18 / 0.35);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror li > h5:first-child::after {
+  background: var(--it-teal);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror li > h6:first-child::after {
+  background: var(--it-line-strong);
+}
+
+/* Markdown 阅读 / Notebook / Wiki：同一套小黑标题语言。 */
+html[data-kiwi-theme='ink-tail'] .prose-wiki {
+  counter-reset: it-chapter;
+}
+
+html[data-kiwi-theme='ink-tail'] .prose-wiki > h1 {
+  position: relative;
+  padding-left: 2.55rem;
+  color: rgb(var(--theme-text-strong));
+}
+
+html[data-kiwi-theme='ink-tail'] .prose-wiki > h1::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.04em;
+  width: 32px;
+  height: 32px;
+  background: url('assets/xiaohei-face.svg') center / contain no-repeat;
+}
+
+html[data-kiwi-theme='ink-tail'] .prose-wiki > h2 {
+  position: relative;
+  counter-increment: it-chapter;
+  padding-left: 2.5rem;
+  padding-right: 2.4rem;
+  padding-bottom: 0.24rem;
+  border-bottom: 1px solid rgb(var(--theme-border-strong) / 0.55);
+}
+
+html[data-kiwi-theme='ink-tail'] .prose-wiki > h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.08em;
+  width: 26px;
+  height: 26px;
+  background: url('assets/heixiu.svg') center / contain no-repeat;
+}
+
+html[data-kiwi-theme='ink-tail'] .prose-wiki > h2::after {
+  content: counter(it-chapter, decimal-leading-zero);
+  position: absolute;
+  top: 0.2em;
+  right: 0;
+  color: rgb(var(--theme-text-subtle));
+  font-family: 'Ink Tail Serif', 'Cormorant Garamond', Georgia, serif;
+  font-size: 0.9em;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+html[data-kiwi-theme='ink-tail'] .prose-wiki > h3 {
+  position: relative;
+  padding-left: 1.65rem;
+}
+
+html[data-kiwi-theme='ink-tail'] .prose-wiki > h3::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.14em;
+  width: 16px;
+  height: 16px;
+  background: url('assets/paw.svg') center / contain no-repeat;
+}
+
+html[data-kiwi-theme='ink-tail'] .prose-wiki > h4 {
+  position: relative;
+  padding-left: 1.2rem;
+}
+
+html[data-kiwi-theme='ink-tail'] .prose-wiki > h4::before {
+  content: '';
+  position: absolute;
+  left: 0.08rem;
+  top: 0.5em;
+  width: 7px;
+  height: 7px;
+  border-radius: 1.5px;
+  background: var(--it-teal);
+  box-shadow: 0 0 0 2px rgb(187 242 166 / 0.5);
+  transform: rotate(45deg);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror ul > li::marker {
+  color: rgb(var(--theme-accent));
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror ol > li::marker {
+  color: rgb(var(--theme-text-subtle));
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror ul[data-type='taskList'] input[type='checkbox'] {
+  accent-color: rgb(var(--theme-accent));
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror blockquote {
+  position: relative;
+  border-left: 0;
+  border-radius: 2px 14px 14px 2px;
+  background: linear-gradient(
+    90deg,
+    rgb(11 13 18 / 0.05),
+    rgb(187 242 166 / 0.12) 58%,
+    transparent
+  );
+  color: rgb(var(--theme-text-secondary));
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror blockquote::before {
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--it-ink), var(--it-jade));
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror blockquote::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0.85rem;
+  width: 28px;
+  height: 28px;
+  background: url('assets/heixiu.svg') center / contain no-repeat;
+  opacity: 0.18;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror a,
+html[data-kiwi-theme='ink-tail'] .prose-wiki a {
+  color: rgb(var(--theme-accent));
+  text-decoration-color: rgb(var(--theme-accent) / 0.38);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2.5px;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror a:hover,
+html[data-kiwi-theme='ink-tail'] .prose-wiki a:hover {
+  color: var(--it-ink-soft);
+  background: rgb(187 242 166 / 0.26);
+  text-decoration-color: var(--it-teal);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror mark,
+html[data-kiwi-theme='ink-tail'] .prose-wiki mark {
+  border-radius: 4px;
+  background: rgb(187 242 166 / 0.55);
+  color: var(--it-ink);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror :not(pre) > code {
+  border: 1px solid rgb(var(--theme-border-strong) / 0.65);
+  border-radius: 6px;
+  background: rgb(var(--theme-surface-muted) / 0.92);
+  color: var(--it-ink-soft);
+  padding: 0.06em 0.38em;
+  font-size: 0.88em;
+}
+
+/* 代码块：黑猫毛色般的墨黑终端，雪白正文与薄荷 / 青绿 / 长春花语法色。 */
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor.code-theme-light .ProseMirror pre,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor.code-theme-dark .ProseMirror pre {
+  border: 1px solid rgb(11 13 18 / 0.9) !important;
+  border-radius: 14px !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgb(187 242 166 / 0.08), transparent 42%),
+    linear-gradient(135deg, #0d1016 0%, #10141c 62%, #0b0d12 100%) !important;
+  color: #eef0fa !important;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    3px 3px 0 rgb(11 13 18 / 0.12) !important;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre code {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-comment,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-quote {
+  color: #8b95a8 !important;
+  font-style: italic;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-keyword,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-selector-tag,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-literal,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-section,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-doctag {
+  color: #bff2a8 !important;
+  font-weight: 600;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-string,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-regexp,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-addition,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-attribute {
+  color: #9fe3d4 !important;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-title,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-title.function_,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-function .hljs-title {
+  color: #fdfcff !important;
+  font-weight: 600;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-number,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-selector-attr,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-selector-pseudo,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-variable,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-template-variable {
+  color: #b8c6ff !important;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-built_in,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-type,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-symbol,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-bullet,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-meta {
+  color: #9cc8ff !important;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-name,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-tag,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-deletion {
+  color: #f0a6b8 !important;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-emphasis {
+  font-style: italic;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror pre .hljs-strong {
+  font-weight: 600;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror .code-tools button,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror .code-preview-action,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror .code-run-btn {
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.06);
+  color: #dfe4f5;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror .code-tools button:hover,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror .code-preview-action:hover,
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror .code-run-btn:hover {
+  border-color: rgb(187 242 166 / 0.55);
+  background: rgb(187 242 166 / 0.16);
+  color: #fdfcff;
+}
+
+/* 表格：雪地格线与青瓷表头 */
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true']
+  .kiwi-editor:not(.kiwi-editor-docx)
+  .ProseMirror
+  th {
+  border-color: rgb(var(--theme-border-strong) / 0.85);
+  background: linear-gradient(180deg, rgb(239 241 251 / 0.96), rgb(226 231 247 / 0.86));
+  color: rgb(var(--theme-text-strong));
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true']
+  .kiwi-editor:not(.kiwi-editor-docx)
+  .ProseMirror
+  td {
+  border-color: rgb(var(--theme-border) / 0.9);
+  color: rgb(var(--theme-text-primary));
+}
+
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true']
+  .kiwi-editor:not(.kiwi-editor-docx)
+  .ProseMirror
+  tbody
+  tr:nth-child(even)
+  td {
+  background: rgb(241 243 255 / 0.6);
+}
+
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true']
+  .kiwi-editor:not(.kiwi-editor-docx)
+  .ProseMirror
+  tbody
+  tr:hover
+  td {
+  background: rgb(187 242 166 / 0.16);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror img {
+  border: 1px solid rgb(var(--theme-border) / 0.95);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 rgb(11 13 18 / 0.08);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror hr {
+  border: 0;
+  height: 16px;
+  background:
+    url('assets/paw.svg') center / 14px 14px no-repeat,
+    linear-gradient(90deg, transparent, rgb(11 13 18 / 0.22) 20%, rgb(11 13 18 / 0.22) 80%, transparent)
+      center / 100% 1px no-repeat;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror .kiwi-mention {
+  border: 1px solid rgb(var(--theme-accent) / 0.3);
+  border-radius: 6px;
+  background: rgb(187 242 166 / 0.22);
+  color: rgb(var(--theme-accent));
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror .kiwi-mention:hover {
+  border-color: rgb(var(--theme-accent) / 0.6);
+  background: rgb(187 242 166 / 0.36);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror .callout-block {
+  border: 1px solid rgb(var(--theme-border) / 0.9);
+  border-left: 3px solid rgb(var(--theme-accent));
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgb(187 242 166 / 0.12), rgb(var(--theme-surface) / 0.5));
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-editor .ProseMirror div[data-type='details'] {
+  border: 1px solid rgb(var(--theme-border) / 0.9);
+  border-radius: 14px;
+  background: rgb(var(--theme-surface) / 0.7);
+}
+
+/* 笔记卡片 / 嵌入 / Markdown 阅读 */
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-note-card,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-note-embed,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-mention-preview,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .embed-title-link,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .embed-web,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .embed-link-card,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .embed-file {
+  border: 1px solid rgb(var(--theme-border) / 0.95);
+  border-radius: 14px;
+  background: rgb(var(--theme-surface) / 0.82);
+  box-shadow: 2px 2px 0 rgb(11 13 18 / 0.06);
+}
+
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-note-card:hover,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-note-embed:hover,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .embed-link-card:hover {
+  border-color: rgb(var(--theme-accent) / 0.55);
+  background: rgb(187 242 166 / 0.12);
+}
+
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-note-kind,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-note-embed-badge {
+  border: 1px solid rgb(var(--theme-accent) / 0.22);
+  border-radius: 999px;
+  background: rgb(187 242 166 / 0.24);
+  color: rgb(var(--theme-accent));
+}
+
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .markdown-view .md-note-card,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .markdown-view .md-embed-card {
+  border: 1px solid rgb(var(--theme-border) / 0.95);
+  border-radius: 14px;
+  background: rgb(var(--theme-surface) / 0.82);
+  box-shadow: 2px 2px 0 rgb(11 13 18 / 0.06);
+}
+
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .markdown-view .md-callout {
+  border: 1px solid rgb(var(--theme-border) / 0.9);
+  border-left: 3px solid rgb(var(--theme-accent));
+  border-radius: 14px;
+  background: rgb(187 242 166 / 0.1);
+}
+
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .markdown-view .md-date-chip {
+  border: 1px solid rgb(var(--theme-accent) / 0.22);
+  border-radius: 999px;
+  background: rgb(187 242 166 / 0.2);
+  color: rgb(var(--theme-accent));
+}
+
+/* ---------- 内置扩展区块：雪地卡片与小黑标记 ---------- */
+
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-gallery-block,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-calendar-block,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-formula-block,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-mermaid-block,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-datatable-block,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-draw-block,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-task-progress-card {
+  border: 1px solid rgb(var(--theme-border) / 0.95);
+  border-radius: 16px;
+  background: rgb(var(--theme-surface) / 0.86);
+  box-shadow: 3px 3px 0 rgb(11 13 18 / 0.07);
+}
+
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-gallery-block.is-selected,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-formula-block.is-selected,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-mermaid-block.is-selected,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-datatable-block.is-selected,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-draw-block.is-selected,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-calendar-block.is-selected {
+  border-color: rgb(var(--theme-accent) / 0.65);
+  box-shadow:
+    0 0 0 3px rgb(187 242 166 / 0.24),
+    3px 3px 0 rgb(11 13 18 / 0.08);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-gallery-item,
+html[data-kiwi-theme='ink-tail'] .kiwi-gallery-slide {
+  border-radius: 12px;
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-gallery-tag,
+html[data-kiwi-theme='ink-tail'] .kiwi-calendar-tag,
+html[data-kiwi-theme='ink-tail'] .kiwi-formula-tag,
+html[data-kiwi-theme='ink-tail'] .kiwi-mermaid-tag {
+  border: 1px solid rgb(var(--theme-accent) / 0.22);
+  border-radius: 999px;
+  background: rgb(187 242 166 / 0.22);
+  color: rgb(var(--theme-accent));
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-task-progress-card {
+  background-color: rgb(var(--theme-surface) / 0.88);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-task-progress-badge {
+  border: 1px solid rgb(var(--theme-accent) / 0.3);
+  background: rgb(187 242 166 / 0.34);
+  color: rgb(var(--theme-accent));
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-task-progress-track {
+  background: rgb(var(--theme-surface-strong) / 0.95);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-task-progress-fill {
+  background: linear-gradient(90deg, rgb(var(--theme-accent)), var(--it-mint));
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-task-progress-label {
+  color: rgb(var(--theme-text-strong));
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-date-chip {
+  border: 1px solid rgb(var(--theme-accent) / 0.22);
+  border-radius: 999px;
+  background: rgb(187 242 166 / 0.2);
+  color: rgb(var(--theme-accent));
+}
+
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-custom='true'] .kiwi-date-pop {
+  border: 1px solid rgb(var(--theme-border-strong) / 0.85);
+  border-radius: 16px;
+  background: rgb(var(--theme-surface) / 0.98);
+  box-shadow: 0 24px 60px -30px rgb(35 48 85 / 0.5);
+}
+
+html[data-kiwi-theme='ink-tail'] .kiwi-calendar-day.is-today .kiwi-calendar-daynum {
+  background: var(--it-ink);
+  color: #fdfcff;
+}
+
+/* ---------- 问答：墨色用户气泡与小黑助手 ---------- */
+
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-bg='true'] .chat-thread {
+  border: 1px solid rgb(var(--theme-border) / 0.9);
+  border-radius: 20px;
+  background-color: rgb(var(--theme-surface) / var(--theme-surface-opacity));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    var(--it-hard),
+    var(--it-soft);
+  backdrop-filter: blur(var(--theme-surface-blur));
+  -webkit-backdrop-filter: blur(var(--theme-surface-blur));
+}
+
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-bg='true'] .chat-header,
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-bg='true'] .chat-sidebar {
+  background-color: rgb(var(--theme-surface) / var(--theme-surface-opacity));
+  border-color: rgb(var(--theme-border) / 0.9);
+  backdrop-filter: blur(var(--theme-surface-blur));
+  -webkit-backdrop-filter: blur(var(--theme-surface-blur));
+}
+
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-bg='true'] .chat-composer-inner {
+  border: 1px solid rgb(var(--theme-border-strong) / 0.8);
+  border-radius: 16px;
+  background-color: rgb(var(--theme-surface) / var(--theme-surface-opacity));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  backdrop-filter: blur(var(--theme-surface-blur));
+  -webkit-backdrop-filter: blur(var(--theme-surface-blur));
+}
+
+html[data-kiwi-theme='ink-tail'][data-kiwi-theme-bg='true'] .chat-composer-inner:focus-within {
+  border-color: rgb(var(--theme-accent) / 0.55);
+  box-shadow: 0 0 0 3px rgb(42 115 101 / 0.12);
+}
+
+html[data-kiwi-theme='ink-tail'] .chat-user-bubble {
+  border: 1px solid var(--it-ink);
+  border-radius: 16px 16px 4px 16px;
+  background-color: var(--it-ink);
+  color: #fdfcff;
+  box-shadow: 2px 2px 0 rgb(187 242 166 / 0.55);
+}
+
+html[data-kiwi-theme='ink-tail'] .chat-user-bubble::selection,
+html[data-kiwi-theme='ink-tail'] .chat-user-bubble *::selection {
+  background: rgb(187 242 166 / 0.55);
+  color: var(--it-ink);
+}
+
+html[data-kiwi-theme='ink-tail'] .chat-thread [class*='from-kiwi-400'] {
+  border: 1px solid rgb(var(--theme-border-strong) / 0.7);
+  background-color: var(--it-snow);
+  background-image: url('assets/xiaohei-face.svg') !important;
+  background-position: center;
+  background-size: 78%;
+  background-repeat: no-repeat;
+}
+
+html[data-kiwi-theme='ink-tail'] .chat-thread [class*='from-kiwi-400'] > svg {
+  opacity: 0;
+}
+
+html[data-kiwi-theme='ink-tail'] .chat-thread .prose-wiki,
+html[data-kiwi-theme='ink-tail'] .chat-thread .ProseMirror {
+  color: rgb(var(--theme-text-primary));
+}
+
+/* ---------- 表格笔记 / Notebook / 数据表 / 画布 ---------- */
+
+/* ========== 表格笔记：雪地账本 ========== */
+
+/* 主容器保持毛玻璃：alpha 取用户设置值，让动态雪原透出来。 */
+html[data-kiwi-theme='ink-tail'] div.h-full.min-h-0.flex.flex-col.bg-white:has(.sheet-toolbar) {
+  position: relative;
+  background-color: rgb(var(--theme-surface) / var(--theme-surface-opacity)) !important;
+  border-left: 1px solid rgb(var(--theme-border) / 0.85);
+  backdrop-filter: blur(var(--theme-surface-blur));
+  -webkit-backdrop-filter: blur(var(--theme-surface-blur));
+}
+
+html[data-kiwi-theme='ink-tail'] body .tool-btn,
+html[data-kiwi-theme='ink-tail'] body .fmt-select {
+  border: 1px solid rgb(var(--theme-border) / 0.9);
+  border-radius: 10px;
+  background: rgb(var(--theme-surface) / 0.88);
+  color: rgb(var(--theme-text-secondary));
+}
+
+html[data-kiwi-theme='ink-tail'] body .tool-btn:hover,
+html[data-kiwi-theme='ink-tail'] body .fmt-select:hover {
+  border-color: rgb(var(--theme-accent) / 0.55);
+  background: rgb(187 242 166 / 0.16);
+  color: var(--it-ink-soft);
+}
+
+html[data-kiwi-theme='ink-tail'] body .tool-btn.is-on {
+  border-color: rgb(var(--theme-accent) / 0.6);
+  background: rgb(187 242 166 / 0.32);
+  color: var(--it-ink-soft);
+}
+
+html[data-kiwi-theme='ink-tail'] .sheet-toolbar-wrap {
+  position: relative;
+  background: linear-gradient(180deg, rgb(187 242 166 / 0.12), transparent 82%);
+  border-bottom: 1px solid rgb(var(--theme-border) / 0.8);
+}
+
+html[data-kiwi-theme='ink-tail'] .sheet-toolbar-wrap::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--it-ink) 0 22%,
+    var(--it-mint) 22% 55%,
+    var(--it-jade) 55% 70%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-toolbar {
+  position: relative;
+  border: 1px solid rgb(var(--theme-border-strong) / 0.7) !important;
+  border-radius: 14px !important;
+  background-color: rgb(var(--theme-surface) / 0.82) !important;
+  box-shadow:
+    2px 2px 0 rgb(11 13 18 / 0.07),
+    0 14px 28px -24px rgb(35 48 85 / 0.45) !important;
+  backdrop-filter: blur(var(--theme-surface-blur));
+  -webkit-backdrop-filter: blur(var(--theme-surface-blur));
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-toolbar::after {
+  content: 'SNOW LEDGER   ·   INK-TAIL';
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  padding-left: 23px;
+  background: url('assets/xiaohei-face.svg') left center / 17px 17px no-repeat;
+  color: rgb(var(--theme-text-subtle));
+  font-family: 'Ink Tail Serif', 'Cormorant Garamond', serif;
+  font-size: 10.5px;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-toolbar .tool-btn,
+html[data-kiwi-theme='ink-tail'] body .sheet-toolbar .fmt-select {
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: rgb(var(--theme-text-secondary));
+  font-family: var(--theme-font-body);
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-toolbar .tool-btn:hover,
+html[data-kiwi-theme='ink-tail'] body .sheet-toolbar .fmt-select:hover {
+  border-color: rgb(var(--theme-border) / 0.9);
+  background: rgb(187 242 166 / 0.2);
+  color: var(--it-ink-soft);
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-toolbar .tool-btn.is-on,
+html[data-kiwi-theme='ink-tail'] body .sheet-toolbar .tool-btn[aria-pressed='true'] {
+  border-color: rgb(var(--theme-accent) / 0.4);
+  background: rgb(187 242 166 / 0.34);
+  color: var(--it-ink-soft);
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-toolbar .tool-btn:disabled {
+  opacity: 0.32;
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-toolbar .toolbar-sep {
+  background: rgb(var(--theme-border-strong) / 0.55);
+}
+
+/* 公式栏：墨色坐标、雪面公式、薄荷选区。 */
+html[data-kiwi-theme='ink-tail'] body .formula-bar {
+  border-top: 1px solid rgb(var(--theme-border) / 0.85) !important;
+  border-bottom: 1px solid rgb(var(--theme-border) / 0.85) !important;
+  background-color: rgb(var(--theme-surface-muted) / 0.55) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+}
+
+html[data-kiwi-theme='ink-tail'] body .name-box {
+  border: 1px solid var(--it-ink) !important;
+  border-radius: 8px !important;
+  background-color: var(--it-ink) !important;
+  color: #fdfcff !important;
+  font-family: var(--theme-font-mono) !important;
+  font-size: 10.5px !important;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+html[data-kiwi-theme='ink-tail'] body .fx-label {
+  color: var(--it-teal) !important;
+  font-family: 'Ink Tail Serif', 'Cormorant Garamond', serif !important;
+  font-size: 15px !important;
+  font-style: italic;
+  font-weight: 600;
+}
+
+html[data-kiwi-theme='ink-tail'] body .formula-input {
+  border: 1px solid rgb(var(--theme-border) / 0.9) !important;
+  border-radius: 8px !important;
+  background-color: rgb(var(--theme-surface) / 0.88) !important;
+  color: var(--it-ink-soft) !important;
+  font-family: var(--theme-font-mono) !important;
+  font-size: 11px !important;
+  padding: 0 10px !important;
+}
+
+html[data-kiwi-theme='ink-tail'] body .formula-input:focus {
+  border-color: rgb(var(--theme-accent) / 0.7) !important;
+  box-shadow: 0 0 0 3px rgb(42 115 101 / 0.12) !important;
+  outline: none;
+}
+
+html[data-kiwi-theme='ink-tail'] body .selection-chip {
+  border: 1px solid rgb(var(--theme-accent) / 0.24) !important;
+  border-radius: 999px !important;
+  background: rgb(187 242 166 / 0.24) !important;
+  color: var(--it-ink-soft) !important;
+  font-family: var(--theme-font-mono) !important;
+  font-size: 9.5px !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* 网格：透明雪线，玻璃主容器直接透出动态背景。 */
+html[data-kiwi-theme='ink-tail'] body .sheet-scroll {
+  background-color: transparent !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-table th,
+html[data-kiwi-theme='ink-tail'] body .sheet-table td {
+  border-color: rgb(174 185 214 / 0.42) !important;
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-table td.sheet-cell {
+  background-color: transparent;
+  color: rgb(var(--theme-text-primary));
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-table tbody tr:nth-child(even) td.sheet-cell:not([style*='background-color']):not([style*='font-weight: 600']) {
+  background-color: rgb(var(--theme-surface) / 0.16) !important;
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-table tbody tr:hover td.sheet-cell:not([style*='background-color']):not([style*='font-weight: 600']) {
+  background-color: rgb(187 242 166 / 0.16) !important;
+}
+
+/* 合并标题行：墨色封面带 + 薄荷书脊。 */
+html[data-kiwi-theme='ink-tail'] body .sheet-table tbody tr:has(> td.sheet-cell[colspan]:not([colspan='1'])) td.sheet-cell {
+  border-color: rgb(255 255 255 / 0.1) !important;
+  background-color: var(--it-ink) !important;
+  color: #fdfcff !important;
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-table tbody tr:has(> td.sheet-cell[colspan]:not([colspan='1'])) td.sheet-cell[colspan]:not([colspan='1']) {
+  background-image: linear-gradient(90deg, var(--it-mint) 0 5px, transparent 5px) !important;
+  font-family: var(--theme-font-heading), 'Noto Sans CJK SC', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.025em;
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-table tbody tr:has(> td.sheet-cell[colspan]:not([colspan='1'])) td.sheet-cell.is-selected {
+  box-shadow: inset 0 0 0 2px var(--it-mint) !important;
+}
+
+/* 表头行：雪面 + 薄荷洗色 + 青瓷下划线。 */
+html[data-kiwi-theme='ink-tail'] body .sheet-table td.sheet-cell[style*='background-color: rgb(241, 245, 249)'] {
+  border-bottom: 2px solid rgb(var(--theme-accent) / 0.55) !important;
+  background-color: rgb(var(--theme-surface-muted)) !important;
+  background-image: linear-gradient(180deg, rgb(187 242 166 / 0.22), transparent) !important;
+  color: var(--it-ink-soft) !important;
+  font-family: var(--theme-font-heading), 'Noto Sans CJK SC', sans-serif !important;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+/* 合计行：薄荷雪面 + 墨线。 */
+html[data-kiwi-theme='ink-tail'] body .sheet-table td.sheet-cell[style*='font-weight: 600']:not([style*='background-color']) {
+  border-top: 2px solid rgb(var(--theme-accent) / 0.45) !important;
+  border-bottom: 1px solid rgb(var(--theme-accent) / 0.22) !important;
+  background-color: rgb(187 242 166 / 0.18) !important;
+  color: var(--it-ink-soft) !important;
+  font-family: var(--theme-font-heading), 'Noto Sans CJK SC', sans-serif;
+}
+
+/* 行号 / 列标：斜体衬线索引；选中态反白为墨色。 */
+html[data-kiwi-theme='ink-tail'] body .corner-cell {
+  border-color: rgb(11 13 18) !important;
+  background-color: var(--it-ink) !important;
+  background-image: url('assets/xiaohei-face.svg') !important;
+  background-position: center !important;
+  background-size: 22px 22px !important;
+  background-repeat: no-repeat !important;
+}
+
+html[data-kiwi-theme='ink-tail'] body .col-head,
+html[data-kiwi-theme='ink-tail'] body .row-head {
+  border-color: rgb(174 185 214 / 0.5) !important;
+  background-color: rgb(var(--theme-surface-muted)) !important;
+  color: rgb(var(--theme-text-muted)) !important;
+  font-family: 'Ink Tail Serif', 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+html[data-kiwi-theme='ink-tail'] body .col-head.is-active,
+html[data-kiwi-theme='ink-tail'] body .row-head.is-active {
+  border-color: rgb(11 13 18) !important;
+  background-color: var(--it-ink) !important;
+  color: #fdfcff !important;
+}
+
+html[data-kiwi-theme='ink-tail'] body .col-head.is-active .col-filter {
+  color: var(--it-mint) !important;
+}
+
+html[data-kiwi-theme='ink-tail'] body .col-filter {
+  color: rgb(var(--theme-text-subtle));
+}
+
+html[data-kiwi-theme='ink-tail'] body .col-head.is-active .col-filter:hover {
+  color: #fdfcff !important;
+}
+
+/* 选区：青瓷描边；墨色标题带改用薄荷描边。 */
+html[data-kiwi-theme='ink-tail'] body .sheet-cell.is-selected {
+  box-shadow: inset 0 0 0 2px rgb(var(--theme-accent) / 0.8) !important;
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-cell.is-active {
+  box-shadow: inset 0 0 0 2px rgb(var(--theme-accent)) !important;
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-cell.is-search-hit {
+  background-color: rgb(187 242 166 / 0.32) !important;
+}
+
+html[data-kiwi-theme='ink-tail'] body .cell-editor {
+  border: 1px solid rgb(var(--theme-accent) / 0.55);
+  border-radius: 8px;
+  background: rgb(var(--theme-surface) / 0.96);
+  color: rgb(var(--theme-text-primary));
+}
+
+/* 工作表标签：墨色书签页签 + 薄荷下划线。 */
+html[data-kiwi-theme='ink-tail'] body .sheet-tabs {
+  border-top: 1px solid rgb(var(--theme-border-strong) / 0.75) !important;
+  background-color: rgb(var(--theme-surface-muted) / 0.62) !important;
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-tab {
+  border: 1px solid transparent;
+  border-radius: 9px 9px 4px 4px;
+  color: rgb(var(--theme-text-muted));
+  font-family: var(--theme-font-body);
+  font-size: 10.5px;
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-tab:hover {
+  background-color: rgb(187 242 166 / 0.2);
+  color: var(--it-ink-soft);
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-tab.is-active {
+  border-color: var(--it-ink);
+  background-color: var(--it-ink) !important;
+  color: #fdfcff !important;
+  box-shadow: inset 0 -2px 0 var(--it-mint);
+}
+
+html[data-kiwi-theme='ink-tail'] body .tab-arrow,
+html[data-kiwi-theme='ink-tail'] body .tab-add,
+html[data-kiwi-theme='ink-tail'] body .tab-action {
+  border-radius: 8px;
+  color: rgb(var(--theme-text-muted));
+}
+
+html[data-kiwi-theme='ink-tail'] body .tab-arrow:hover,
+html[data-kiwi-theme='ink-tail'] body .tab-add:hover,
+html[data-kiwi-theme='ink-tail'] body .tab-action:hover {
+  background-color: rgb(187 242 166 / 0.2);
+  color: var(--it-ink-soft);
+}
+
+/* 状态栏：雪面小字与青瓷计数。 */
+html[data-kiwi-theme='ink-tail'] body .sheet-status {
+  border-top: 1px solid rgb(var(--theme-border) / 0.85) !important;
+  background-color: rgb(var(--theme-surface-muted) / 0.55) !important;
+  color: rgb(var(--theme-text-muted)) !important;
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-status .status-item b {
+  color: rgb(var(--theme-accent)) !important;
+  font-family: var(--theme-font-mono);
+}
+
+html[data-kiwi-theme='ink-tail'] body .sheet-status .status-hint {
+  color: rgb(var(--theme-text-subtle));
+  font-family: 'Ink Tail Serif', 'Noto Serif CJK SC', 'Songti SC', serif;
+  font-style: normal;
+  letter-spacing: 0.02em;
+}
+
+html[data-kiwi-theme='ink-tail'] .notebook-paper {
+  border: 1px solid rgb(var(--theme-border) / 0.9);
+  border-radius: 16px;
+  /* Notebook 代码与正文密集：保留至少 90% 的雪面不透明度，避免壁纸干扰阅读。 */
+  background-color: rgb(var(--theme-surface) / max(0.9, var(--theme-surface-opacity)));
+  background-image:
+    linear-gradient(rgb(174 185 214 / 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(174 185 214 / 0.16) 1px, transparent 1px);
+  background-size: 28px 28px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    3px 3px 0 rgb(11 13 18 / 0.06);
+  backdrop-filter: blur(var(--theme-surface-blur));
+  -webkit-backdrop-filter: blur(var(--theme-surface-blur));
+}
+
+html[data-kiwi-theme='ink-tail'] .notebook-paper .nb-cell {
+  border: 1px solid rgb(var(--theme-border) / 0.9);
+  border-radius: 12px;
+  background: rgb(var(--theme-surface) / 0.94);
+}
+
+html[data-kiwi-theme='ink-tail'] .notebook-paper .nb-run {
+  border: 1px solid rgb(var(--theme-accent) / 0.4);
+  border-radius: 8px;
+  background: rgb(187 242 166 / 0.26);
+  color: var(--it-ink-soft);
+}
+
+html[data-kiwi-theme='ink-tail'] .notebook-paper .nb-output {
+  border-radius: 10px;
+  background: rgb(var(--theme-surface-muted) / 0.7);
+  color: rgb(var(--theme-text-primary));
+}
+
+/* 数据表笔记：直接铺在应用背景上的大表格需要更实的雪面玻璃，避免文字与网格被壁纸干扰。 */
+html[data-kiwi-theme='ink-tail'] div.h-full.flex.flex-col:has(.db-head-row) {
+  position: relative;
+  background-color: rgb(var(--theme-surface) / max(0.92, var(--theme-surface-opacity))) !important;
+  border-left: 1px solid rgb(var(--theme-border) / 0.85);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  backdrop-filter: blur(var(--theme-surface-blur));
+  -webkit-backdrop-filter: blur(var(--theme-surface-blur));
+}
+
+html[data-kiwi-theme='ink-tail'] body .db-head-row,
+html[data-kiwi-theme='ink-tail'] body .db-index-head {
+  border-color: rgb(var(--theme-border-strong) / 0.85);
+  background-color: rgb(var(--theme-surface-muted)) !important;
+  background-image: linear-gradient(180deg, rgb(187 242 166 / 0.2), transparent) !important;
+  color: var(--it-ink-soft);
+}
+
+html[data-kiwi-theme='ink-tail'] body .db-index-head {
+  border-color: var(--it-ink) !important;
+  background-color: var(--it-ink) !important;
+  background-image: url('assets/xiaohei-face.svg') !important;
+  background-position: center !important;
+  background-size: 22px 22px !important;
+  background-repeat: no-repeat !important;
+}
+
+html[data-kiwi-theme='ink-tail'] body .db-head-cell {
+  color: var(--it-ink-soft);
+  font-family: var(--theme-font-heading), 'Noto Sans CJK SC', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+html[data-kiwi-theme='ink-tail'] body .db-head-cell:hover {
+  background: rgb(187 242 166 / 0.24);
+}
+
+html[data-kiwi-theme='ink-tail'] body .db-index-cell {
+  border-color: rgb(var(--theme-border) / 0.9);
+  background-color: rgb(var(--theme-surface)) !important;
+  color: rgb(var(--theme-text-muted)) !important;
+  font-family: 'Ink Tail Serif', 'Cormorant Garamond', Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+}
+
+html[data-kiwi-theme='ink-tail'] body tbody tr:hover .db-index-cell {
+  background: rgb(187 242 166 / 0.24) !important;
+}
+
+html[data-kiwi-theme='ink-tail'] table:has(.db-head-row) tbody tr:nth-child(even) td:not(.db-index-cell) {
+  background-color: rgb(var(--theme-surface) / 0.18);
+}
+
+html[data-kiwi-theme='ink-tail'] table:has(.db-head-row) tbody tr:hover td:not(.db-index-cell) {
+  background-color: rgb(187 242 166 / 0.14);
+}
+
+html[data-kiwi-theme='ink-tail'] body .db-input,
+html[data-kiwi-theme='ink-tail'] body .db-textarea {
+  border-color: transparent;
+  background: transparent;
+  color: rgb(var(--theme-text-primary));
+}
+
+html[data-kiwi-theme='ink-tail'] body .db-boxed .db-input,
+html[data-kiwi-theme='ink-tail'] body .db-boxed .db-textarea {
+  border-color: rgb(var(--theme-border) / 0.9);
+  border-radius: 8px;
+  background: rgb(var(--theme-surface) / 0.8);
+}
+
+html[data-kiwi-theme='ink-tail'] body .db-progress,
+html[data-kiwi-theme='ink-tail'] body .db-progress-static {
+  background: rgb(var(--theme-surface-strong) / 0.9);
+}
+
+html[data-kiwi-theme='ink-tail'] body .db-progress > *,
+html[data-kiwi-theme='ink-tail'] body .db-progress-static > * {
+  background: linear-gradient(90deg, rgb(var(--theme-accent)), var(--it-mint));
+}
+
+html[data-kiwi-theme='ink-tail'] body .db-attach-chip {
+  border: 1px solid rgb(var(--theme-accent) / 0.22);
+  border-radius: 999px;
+  background: rgb(187 242 166 / 0.22);
+  color: rgb(var(--theme-accent));
+}
+
+html[data-kiwi-theme='ink-tail'] body .kiwi-draw-editor,
+html[data-kiwi-theme='ink-tail'] body .kiwi-draw-fullscreen {
+  background: rgb(var(--theme-app));
+}
+
+html[data-kiwi-theme='ink-tail'] body .jvs-draw-container {
+  border: 1px solid rgb(var(--theme-border) / 0.9);
+  border-radius: 16px;
+  background: rgb(var(--theme-surface) / var(--theme-surface-opacity));
+  box-shadow: var(--it-hard);
+}
+
+html[data-kiwi-theme='ink-tail'] body .jvs-draw-container .toolbar {
+  border-color: rgb(var(--theme-border) / 0.9);
+  background: rgb(var(--theme-surface) / 0.96);
+  color: rgb(var(--theme-text-secondary));
+}
+
+html[data-kiwi-theme='ink-tail'] body .jvs-draw-container .tool-group .active,
+html[data-kiwi-theme='ink-tail'] body .jvs-draw-container .tool-group .active:hover,
+html[data-kiwi-theme='ink-tail'] body .jvs-draw-container .footer-controls .active,
+html[data-kiwi-theme='ink-tail'] body .jvs-draw-container .footer-controls .active:hover {
+  border-color: rgb(var(--theme-accent) / 0.5);
+  background: rgb(187 242 166 / 0.32);
+  color: var(--it-ink-soft);
+}
+
+html[data-kiwi-theme='ink-tail'] body .kiwi-draw-wand-panel {
+  border: 1px solid rgb(var(--theme-border-strong) / 0.85);
+  border-radius: 16px;
+  background: rgb(var(--theme-surface) / 0.98);
+  box-shadow: 0 24px 60px -30px rgb(35 48 85 / 0.5);
+}
+
+html[data-kiwi-theme='ink-tail'] body .kiwi-draw-status {
+  border: 1px solid rgb(var(--theme-border) / 0.9);
+  border-radius: 10px;
+  background: rgb(var(--theme-surface) / 0.92);
+  color: rgb(var(--theme-text-muted));
+}
+
+/* ---------- 设置 / 总览 / 登录 / 空状态 ---------- */
+
+html[data-kiwi-theme='ink-tail'] .kiwi-card > [class*='from-kiwi-500'],
+html[data-kiwi-theme='ink-tail'] .kiwi-card > [class*='from-emerald-500'],
+html[data-kiwi-theme='ink-tail'] .kiwi-card > [class*='from-amber-500'],
+html[data-kiwi-theme='ink-tail'] .kiwi-card > [class*='from-slate-500'] {
+  background-image: linear-gradient(135deg, var(--it-ink), var(--it-jade)) !important;
+  color: #fdfcff !important;
+}
+
+html[data-kiwi-theme='ink-tail'] .theme-card img,
+html[data-kiwi-theme='ink-tail'] .theme-preview img {
+  border: 1px solid rgb(var(--theme-border) / 0.95);
+  border-radius: 14px;
+}
+
+html[data-kiwi-theme='ink-tail'] .glass-strong.max-w-sm {
+  position: relative;
+  border: 1px solid rgb(var(--theme-border-strong) / 0.85);
+  border-radius: 24px;
+  background-color: rgb(var(--theme-surface) / 0.96);
+  box-shadow:
+    4px 4px 0 rgb(11 13 18 / 0.08),
+    0 40px 90px -50px rgb(35 48 85 / 0.5);
+  overflow: hidden;
+}
+
+html[data-kiwi-theme='ink-tail'] .glass-strong.max-w-sm::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, var(--it-ink) 0 24%, var(--it-mint) 24% 56%, var(--it-jade) 56% 72%, transparent 72%);
+  pointer-events: none;
+}
+
+html[data-kiwi-theme='ink-tail'] .glass-strong.max-w-sm::after {
+  content: '';
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  width: 126px;
+  height: 126px;
+  background: url('assets/xiaohei-face.svg') center / contain no-repeat;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+/* 空态：一张雪地便签，角落有猫咪探出头。 */
+html[data-kiwi-theme='ink-tail'] div.flex.flex-col.items-center.justify-center.py-16.text-center:has(> div.w-16) {
+  position: relative;
+  border: 1px dashed rgb(var(--theme-border-strong) / 0.9);
+  border-radius: 20px;
+  background-color: rgb(var(--theme-surface) / var(--theme-surface-opacity));
+  box-shadow: var(--it-hard), var(--it-soft);
+  backdrop-filter: blur(var(--theme-surface-blur));
+  -webkit-backdrop-filter: blur(var(--theme-surface-blur));
+}
+
+html[data-kiwi-theme='ink-tail'] div.flex.flex-col.items-center.justify-center.py-16.text-center:has(> div.w-16)::after {
+  content: '';
+  position: absolute;
+  right: 1rem;
+  bottom: 0.6rem;
+  width: 92px;
+  height: 92px;
+  background: url('assets/xiaohei-face.svg') center / contain no-repeat;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+html[data-kiwi-theme='ink-tail'] div.flex.flex-col.items-center.justify-center.py-16.text-center:has(> div.w-16) > div.w-16 {
+  border: 1px solid rgb(var(--theme-accent) / 0.25);
+  background: rgb(187 242 166 / 0.24);
+  color: rgb(var(--theme-accent));
+}
+
+html[data-kiwi-theme='ink-tail'] .sticky-window {
+  border: 1px solid rgb(var(--theme-border-strong) / 0.85);
+  border-radius: 18px;
+  background: rgb(var(--theme-surface) / 0.98);
+  box-shadow: 0 28px 70px -36px rgb(35 48 85 / 0.5);
+}
+
+html[data-kiwi-theme='ink-tail'] .sticky-window > div:first-child {
+  border-bottom-color: rgb(var(--theme-border) / 0.9);
+  background: rgb(var(--theme-surface-muted) / 0.8);
+}
+
+/* ---------- 阅读态 / Wiki / 笔记信息 / 图谱 ---------- */
+
+html[data-kiwi-theme='ink-tail'] .note-reading-sheet {
+  border: 1px solid rgb(var(--theme-border) / 0.95);
+  border-radius: 20px;
+  background-color: rgb(var(--theme-surface) / var(--theme-surface-opacity));
+  box-shadow: var(--it-hard), var(--it-soft);
+}
+
+html[data-kiwi-theme='ink-tail'] .note-reading-sheet .markdown-view,
+html[data-kiwi-theme='ink-tail'] .prose-wiki {
+  color: rgb(var(--theme-text-primary));
+}
+
+html[data-kiwi-theme='ink-tail'] .prose-wiki blockquote {
+  border-left: 4px solid rgb(var(--theme-accent));
+  border-radius: 0 14px 14px 0;
+  background: rgb(187 242 166 / 0.12);
+  color: rgb(var(--theme-text-secondary));
+}
+
+html[data-kiwi-theme='ink-tail'] .prose-wiki th {
+  border-color: rgb(var(--theme-border-strong) / 0.85);
+  background: rgb(var(--theme-surface-muted) / 0.92);
+  color: rgb(var(--theme-text-strong));
+}
+
+html[data-kiwi-theme='ink-tail'] .note-info-panel {
+  border: 1px solid rgb(var(--theme-border) / 0.9);
+  border-radius: 18px 0 0 18px;
+  background-color: rgb(var(--theme-surface) / var(--theme-surface-opacity));
+  backdrop-filter: blur(var(--theme-surface-blur));
+  -webkit-backdrop-filter: blur(var(--theme-surface-blur));
+}
+
+html[data-kiwi-theme='ink-tail'] .note-info-panel .info-title {
+  color: rgb(var(--theme-text-secondary));
+}
+
+html[data-kiwi-theme='ink-tail'] .note-info-panel .info-row dt,
+html[data-kiwi-theme='ink-tail'] .note-info-panel .text-slate-400 {
+  color: rgb(var(--theme-text-muted));
+}
+
+html[data-kiwi-theme='ink-tail'] .note-info-panel .text-slate-300 {
+  color: rgb(var(--theme-text-subtle));
+}
+
+html[data-kiwi-theme='ink-tail'] .reading-toolbar {
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 16px;
+  background-color: rgb(11 13 18 / 0.86);
+  color: #fdfcff;
+  box-shadow: 0 14px 34px -20px rgb(11 13 18 / 0.55);
+}
+
+html[data-kiwi-theme='ink-tail'] .reading-toolbar .rt-btn {
+  border-radius: 9px;
+  color: #e7eaf5;
+}
+
+html[data-kiwi-theme='ink-tail'] .reading-toolbar .rt-btn:hover,
+html[data-kiwi-theme='ink-tail'] .reading-toolbar .rt-btn.is-active {
+  background-color: rgb(187 242 166 / 0.2);
+  color: #fdfcff;
+}
+
+html[data-kiwi-theme='ink-tail'] .graph-starfield {
+  background-color: rgb(var(--theme-app));
+}
+
+html[data-kiwi-theme='ink-tail'] .tooltip .tooltip-title,
+html[data-kiwi-theme='ink-tail'] .tooltip div {
+  color: #fdfcff;
+}
+
+/* ---------- 滚动条 ---------- */
+
+html[data-kiwi-theme='ink-tail'] ::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+html[data-kiwi-theme='ink-tail'] ::-webkit-scrollbar-track {
+  background: rgb(var(--theme-surface-muted) / 0.7);
+}
+
+html[data-kiwi-theme='ink-tail'] ::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(var(--theme-accent)), var(--it-teal)) padding-box;
+}
+
+html[data-kiwi-theme='ink-tail'] ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--it-ink), rgb(var(--theme-accent))) padding-box;
+}
+
+html[data-kiwi-theme='ink-tail'] ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ---------- 窄桌面 / 平板：账本刊头标签让位给工具按钮 ---------- */
+
+@media (max-width: 1200px) {
+  html[data-kiwi-theme='ink-tail'] body .sheet-toolbar::after {
+    display: none;
+  }
+}
+
+/* 平板竖屏 / 窄桌面：笔记头与表格工具条改为横向滚动，避免控件被裁掉或竖排。 */
+@media (max-width: 900px) {
+  html[data-kiwi-theme='ink-tail'] section header.h-11 {
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  html[data-kiwi-theme='ink-tail'] section header.h-11::-webkit-scrollbar {
+    display: none;
+  }
+
+  html[data-kiwi-theme='ink-tail'] section header.h-11 > * {
+    flex-shrink: 0;
+  }
+
+  html[data-kiwi-theme='ink-tail'] body .sheet-toolbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  html[data-kiwi-theme='ink-tail'] body .sheet-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  html[data-kiwi-theme='ink-tail'] body .sheet-toolbar > * {
+    flex-shrink: 0;
+  }
+}
+
+/* ---------- 小屏：刊头收窄、水印收敛、空态与设置更利落 ---------- */
+
+@media (max-width: 767px) {
+  html[data-kiwi-theme='ink-tail'] nav.sidebar-glass::after {
+    display: none;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .editor-sheet {
+    padding: 3.55rem 1rem 1.5rem !important;
+    border-radius: 16px !important;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .editor-sheet::before {
+    content: 'INK-TAIL   ·   WINTER';
+    height: 2.25rem;
+    padding: 0 1rem;
+    background:
+      url('assets/xiaohei-face.svg') left 1rem center / 18px 18px no-repeat,
+      url('assets/paw.svg') right 1rem center / 12px 12px no-repeat;
+    font-size: 8.5px;
+    letter-spacing: 0.18em;
+    line-height: 2.25rem;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .editor-sheet::after {
+    height: 140px;
+    background:
+      url('assets/xiaohei-face.svg') right 1rem bottom 1.2rem / 86px auto no-repeat,
+      url('assets/paw-trail.svg') left 1rem bottom 1.2rem / 68px auto no-repeat;
+    opacity: 0.045;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h1 {
+    padding-left: 2.05rem;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h1::before {
+    width: 25px;
+    height: 25px;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .editor-sheet > div > h1 {
+    padding-left: 2.05rem;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .editor-sheet > div > h1::before {
+    width: 25px;
+    height: 25px;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h2 {
+    padding-left: 2.05rem;
+    padding-right: 0;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h2::before {
+    width: 22px;
+    height: 22px;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h2::after {
+    display: none;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h3 {
+    padding-left: 1.4rem;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h3::before {
+    width: 14px;
+    height: 14px;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror > h4 {
+    padding-left: 1.05rem;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .prose-wiki > h1 {
+    padding-left: 2.05rem;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .prose-wiki > h1::before {
+    width: 25px;
+    height: 25px;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .prose-wiki > h2 {
+    padding-left: 2.05rem;
+    padding-right: 0;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .prose-wiki > h2::before {
+    width: 22px;
+    height: 22px;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .prose-wiki > h2::after {
+    display: none;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .prose-wiki > h3 {
+    padding-left: 1.4rem;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .prose-wiki > h3::before {
+    width: 14px;
+    height: 14px;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .prose-wiki > h4 {
+    padding-left: 1.05rem;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .kiwi-editor:not(.kiwi-editor-docx) .ProseMirror blockquote::after {
+    display: none;
+  }
+
+  html[data-kiwi-theme='ink-tail'] :is(.page-wrap, .page-wrap-slim) {
+    border-radius: 16px;
+    padding: 0.7rem 0.75rem;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .note-reading-sheet {
+    padding: 1.25rem 1rem 1.8rem;
+    border-radius: 16px;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .chat-thread {
+    padding: 1rem 0.85rem 1.05rem;
+    border-radius: 16px;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .kiwi-modal-panel::after {
+    display: none;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .glass-strong.max-w-sm::after {
+    width: 92px;
+    height: 92px;
+    opacity: 0.08;
+  }
+
+  html[data-kiwi-theme='ink-tail'] div.flex.flex-col.items-center.justify-center.py-16.text-center:has(> div.w-16) {
+    padding: 1.35rem 1rem 1.4rem;
+  }
+
+  html[data-kiwi-theme='ink-tail'] div.flex.flex-col.items-center.justify-center.py-16.text-center:has(> div.w-16)::after {
+    width: 64px;
+    height: 64px;
+    right: 0.6rem;
+    bottom: 0.4rem;
+    opacity: 0.1;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .kiwi-empty-actions {
+    gap: 0.45rem;
+  }
+
+  html[data-kiwi-theme='ink-tail'] .kiwi-empty-actions > * {
+    justify-content: flex-start;
+    min-height: 2.5rem;
+    border-radius: 12px !important;
+  }
+
+  html[data-kiwi-theme='ink-tail'] body .sheet-status {
+    gap: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  html[data-kiwi-theme='ink-tail'] body .sheet-status::-webkit-scrollbar {
+    display: none;
+  }
+
+  html[data-kiwi-theme='ink-tail'] body .sheet-status > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  html[data-kiwi-theme='ink-tail'] body .sheet-status .status-hint {
+    display: none;
+  }
+
+  html[data-kiwi-theme='ink-tail'] body .sheet-tabs {
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  html[data-kiwi-theme='ink-tail'] body .sheet-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  html[data-kiwi-theme='ink-tail'] body .sheet-tabs > * {
+    flex-shrink: 0;
+  }
+
+  html[data-kiwi-theme='ink-tail'] nav[aria-label='设置分类'] {
+    scrollbar-width: none;
+  }
+
+  html[data-kiwi-theme='ink-tail'] nav[aria-label='设置分类']::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- 减少动态效果 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-kiwi-theme='ink-tail'][data-kiwi-theme-bg='true'] body::after {
+    animation: none;
+    transform: none;
+  }
+
+  html[data-kiwi-theme='ink-tail'] *,
+  html[data-kiwi-theme='ink-tail'] *::before,
+  html[data-kiwi-theme='ink-tail'] *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

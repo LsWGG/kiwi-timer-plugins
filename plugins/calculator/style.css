@@ -1,0 +1,432 @@
+/*
+ * 计算器插件样式。
+ * 颜色全部跟随主题令牌（明暗、强调色、表面材质与不透明度），
+ * 类名统一 kiwi-calculator 前缀，避免影响编辑器其它区块。
+ */
+.kiwi-calculator {
+  /* 插件内部主题别名：未加载主题引擎时回退到浅色默认值。 */
+  --plugin-surface: var(--theme-surface, 255 255 255);
+  --plugin-surface-muted: var(--theme-surface-muted, 241 245 249);
+  --plugin-border: var(--theme-border, 226 232 240);
+  --plugin-border-strong: var(--theme-border-strong, 203 213 225);
+  --plugin-text-primary: var(--theme-text-primary, 30 41 59);
+  --plugin-text-strong: var(--theme-text-strong, 51 65 85);
+  --plugin-text-secondary: var(--theme-text-secondary, 71 85 105);
+  --plugin-text-muted: var(--theme-text-muted, 100 116 139);
+  --plugin-text-subtle: var(--theme-text-subtle, 148 163 184);
+  --plugin-text-faint: var(--theme-text-faint, 203 213 225);
+  --plugin-accent: var(--theme-accent, 90 85 199);
+  --plugin-accent-foreground: var(--theme-accent-foreground, 255 255 255);
+  --plugin-danger: 225 29 72;
+  --plugin-danger-bg: rgb(var(--plugin-danger) / 0.12);
+  --plugin-danger-fg: rgb(var(--plugin-danger));
+
+  box-sizing: border-box;
+  width: min(100%, 460px);
+  container-type: inline-size;
+  padding: 14px 16px;
+  border: 1px solid rgb(var(--plugin-border));
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 88% 6%, rgb(var(--plugin-accent) / 0.12), transparent 40%),
+    linear-gradient(
+      135deg,
+      rgb(var(--plugin-surface) / var(--theme-surface-opacity, 1)),
+      rgb(var(--plugin-accent) / 0.05)
+    );
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+  color: rgb(var(--plugin-text-strong));
+  font-size: 13px;
+  user-select: none;
+}
+
+html[data-kiwi-theme-mode='dark'] .kiwi-calculator {
+  --plugin-danger: 251 113 133;
+  --plugin-danger-bg: rgb(var(--plugin-danger) / 0.18);
+}
+
+.kiwi-calculator.is-selected {
+  border-color: rgb(var(--plugin-accent) / 0.55);
+  box-shadow: 0 0 0 2px rgb(var(--plugin-accent) / 0.16);
+}
+
+.kiwi-calculator.is-readonly {
+  background: rgb(var(--plugin-surface) / var(--theme-surface-opacity, 1));
+  box-shadow: none;
+}
+
+.kiwi-calculator__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+}
+
+.kiwi-calculator__badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgb(var(--plugin-accent) / 0.14);
+  color: rgb(var(--plugin-accent));
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.kiwi-calculator__count {
+  min-width: 0;
+  overflow: hidden;
+  color: rgb(var(--plugin-text-subtle));
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kiwi-calculator__toggle {
+  flex: 0 0 auto;
+  margin-left: auto;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: rgb(var(--plugin-text-subtle));
+  font-family: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.kiwi-calculator__toggle:hover,
+.kiwi-calculator__toggle.is-open {
+  border-color: rgb(var(--plugin-border));
+  background: rgb(var(--plugin-surface) / var(--theme-surface-opacity, 1));
+  color: rgb(var(--plugin-text-muted));
+}
+
+.kiwi-calculator__remove {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: rgb(var(--plugin-text-subtle));
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.kiwi-calculator__remove:hover {
+  background: var(--plugin-danger-bg);
+  color: var(--plugin-danger-fg);
+}
+
+.kiwi-calculator__screen {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgb(var(--plugin-border));
+  border-radius: 12px;
+  background: rgb(var(--plugin-surface) / var(--theme-surface-opacity, 1));
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.kiwi-calculator__screen:focus-within {
+  border-color: rgb(var(--plugin-accent) / 0.55);
+  box-shadow: 0 0 0 2px rgb(var(--plugin-accent) / 0.12);
+}
+
+.kiwi-calculator__display {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 26px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: rgb(var(--plugin-text-primary));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  user-select: text;
+}
+
+.kiwi-calculator__display::placeholder {
+  color: rgb(var(--plugin-text-faint));
+  font-size: 13px;
+}
+
+.kiwi-calculator__display.is-static {
+  word-break: break-all;
+}
+
+html[data-kiwi-theme-mode='dark'] .kiwi-calculator__display {
+  color-scheme: dark;
+}
+
+.kiwi-calculator__status {
+  min-height: 16px;
+  margin-top: 4px;
+  color: rgb(var(--plugin-text-subtle));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.kiwi-calculator__status.is-evaluated {
+  color: rgb(var(--plugin-accent));
+  font-weight: 600;
+}
+
+.kiwi-calculator__status.is-error {
+  color: var(--plugin-danger-fg);
+  font-size: 11px;
+  text-align: left;
+}
+
+.kiwi-calculator__status.is-hint {
+  color: rgb(var(--plugin-text-faint));
+  font-size: 10.5px;
+}
+
+.kiwi-calculator__keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.kiwi-calculator__key {
+  height: 32px;
+  border: 1px solid rgb(var(--plugin-border));
+  border-radius: 9px;
+  background: rgb(var(--plugin-surface) / var(--theme-surface-opacity, 1));
+  color: rgb(var(--plugin-text-secondary));
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.kiwi-calculator__key:hover {
+  border-color: rgb(var(--plugin-accent) / 0.55);
+  background: rgb(var(--plugin-accent) / 0.1);
+  color: rgb(var(--plugin-accent));
+}
+
+.kiwi-calculator__key.is-digit {
+  color: rgb(var(--plugin-text-primary));
+  font-weight: 600;
+}
+
+.kiwi-calculator__key.is-operator {
+  border-color: rgb(var(--plugin-accent) / 0.25);
+  background: rgb(var(--plugin-accent) / 0.1);
+  color: rgb(var(--plugin-accent));
+  font-weight: 600;
+}
+
+.kiwi-calculator__key.is-function {
+  color: rgb(var(--plugin-text-muted));
+  font-size: 13px;
+}
+
+.kiwi-calculator__key.is-clear {
+  border-color: transparent;
+  background: var(--plugin-danger-bg);
+  color: var(--plugin-danger-fg);
+  font-weight: 600;
+}
+
+.kiwi-calculator__key.is-equals {
+  border-color: rgb(var(--plugin-accent));
+  background: rgb(var(--plugin-accent));
+  color: rgb(var(--plugin-accent-foreground));
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.kiwi-calculator__key.is-equals:hover {
+  color: rgb(var(--plugin-accent-foreground));
+  box-shadow: inset 0 0 0 100px rgb(0 0 0 / 0.08);
+}
+
+.kiwi-calculator__history {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgb(var(--plugin-border));
+}
+
+.kiwi-calculator__history-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kiwi-calculator__history-title {
+  color: rgb(var(--plugin-text-muted));
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.kiwi-calculator__clear-history {
+  height: 22px;
+  margin-left: auto;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: rgb(var(--plugin-text-subtle));
+  font-family: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.kiwi-calculator__clear-history:hover,
+.kiwi-calculator__clear-history.is-armed {
+  border-color: rgb(var(--plugin-danger) / 0.3);
+  background: var(--plugin-danger-bg);
+  color: var(--plugin-danger-fg);
+}
+
+.kiwi-calculator__history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 168px;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.kiwi-calculator__history-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 2px 6px;
+  border-radius: 7px;
+}
+
+.kiwi-calculator__history-row:not(.is-static):hover {
+  background: rgb(var(--plugin-accent) / 0.08);
+}
+
+.kiwi-calculator__history-expression,
+.kiwi-calculator__history-result {
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.kiwi-calculator__history-expression {
+  flex: 1 1 auto;
+  overflow: hidden;
+  color: rgb(var(--plugin-text-secondary));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kiwi-calculator__history-result {
+  flex: 0 0 auto;
+  max-width: 45%;
+  overflow: hidden;
+  color: rgb(var(--plugin-accent));
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+button.kiwi-calculator__history-expression,
+button.kiwi-calculator__history-result {
+  cursor: pointer;
+}
+
+button.kiwi-calculator__history-expression:hover,
+button.kiwi-calculator__history-result:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.kiwi-calculator__history-time {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: rgb(var(--plugin-text-faint));
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kiwi-calculator__history-empty {
+  margin: 8px 0 0;
+  color: rgb(var(--plugin-text-faint));
+  font-size: 10.5px;
+  text-align: center;
+}
+
+.kiwi-calculator__history-hint {
+  margin: 6px 0 0;
+  color: rgb(var(--plugin-text-faint));
+  font-size: 9.5px;
+  text-align: right;
+}
+
+.kiwi-calculator.is-readonly .kiwi-calculator__display {
+  user-select: text;
+}
+
+.kiwi-calculator.is-readonly .kiwi-calculator__history-expression,
+.kiwi-calculator.is-readonly .kiwi-calculator__history-result,
+.kiwi-calculator.is-readonly .kiwi-calculator__history-time {
+  user-select: text;
+}
+
+.kiwi-calculator__key:focus-visible,
+.kiwi-calculator__toggle:focus-visible,
+.kiwi-calculator__remove:focus-visible,
+.kiwi-calculator__clear-history:focus-visible,
+.kiwi-calculator__history-expression:focus-visible,
+.kiwi-calculator__history-result:focus-visible {
+  outline: 2px solid rgb(var(--plugin-accent) / 0.55);
+  outline-offset: 1px;
+}
+
+@container (max-width: 340px) {
+  .kiwi-calculator__key {
+    height: 30px;
+    font-size: 13px;
+  }
+
+  .kiwi-calculator__display {
+    font-size: 17px;
+  }
+
+  .kiwi-calculator__history-time {
+    display: none;
+  }
+
+  .kiwi-calculator__history-result {
+    max-width: 52%;
+  }
+}

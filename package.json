@@ -1,8 +1,8 @@
 {
   "name": "kiwi-timer-plugins",
-  "version": "1.7.0",
+  "version": "1.10.0",
   "private": true,
-  "description": "A maintained collection of Kiwi plugins: Pomodoro, countdown and timeline components, plus full-interface theme plugins.",
+  "description": "A maintained collection of Kiwi plugins: pomodoro, countdown, timeline and calculator components, plus full-interface theme plugins.",
   "type": "module",
   "scripts": {
     "package": "node scripts/package.mjs",

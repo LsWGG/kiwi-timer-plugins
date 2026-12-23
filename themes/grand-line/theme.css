@@ -181,33 +181,9 @@ html[data-kiwi-theme='grand-line'] .sidebar-glass a:hover [class*='hover:text-sl
   color: var(--op-ink) !important;
 }
 
-/* 笔记类型色：蓝 / 紫 / 青 / 绿 / 靛 / 橙全部收进墨、朱红、旧金与海图青。 */
-html[data-kiwi-theme='grand-line'] [class*='text-blue-500'] {
-  color: var(--op-ink) !important;
-}
-html[data-kiwi-theme='grand-line'] [class*='text-violet-500'] {
-  color: var(--op-red) !important;
-}
-html[data-kiwi-theme='grand-line'] [class*='text-sky-500'] {
-  color: var(--op-sea) !important;
-}
-html[data-kiwi-theme='grand-line'] [class*='text-emerald-500'] {
-  color: var(--op-sea) !important;
-}
-html[data-kiwi-theme='grand-line'] [class*='text-emerald-600'] {
-  color: #1f556e !important;
-}
-html[data-kiwi-theme='grand-line'] [class*='text-indigo-500'] {
-  color: var(--op-red-deep) !important;
-}
-html[data-kiwi-theme='grand-line'] [class*='text-orange-500'],
-html[data-kiwi-theme='grand-line'] [class*='text-orange-400'] {
-  color: var(--op-red) !important;
-}
-html[data-kiwi-theme='grand-line'] [class*='text-amber-400'],
-html[data-kiwi-theme='grand-line'] [class*='text-amber-500'] {
-  color: #9a7420 !important;
-}
+/* 语义色（成功 / 警告 / 信息 / 危险）与笔记类型色统一走主题令牌，
+   主题 CSS 不再覆盖 tailwind 色阶类，避免成功态被主题的装饰色改回红色。
+   需要调整时只声明 plugin.json 的 status.* 令牌。 */
 
 /* 顶部栏 / 工作区工具条：细墨线压边。 */
 html[data-kiwi-theme='grand-line'][data-kiwi-theme-custom='true'] .kiwi-toolbar {
@@ -478,21 +454,11 @@ html[data-kiwi-theme='grand-line'] .kiwi-editor:not(.kiwi-editor-docx) .editor-s
   pointer-events: none;
 }
 
-/* 正文：宋体骨相，段首下沉字。 */
+/* 正文：宋体骨相。不做段首下沉——首字放大会改变行高与缩进，影响排版。 */
 html[data-kiwi-theme='grand-line'] .kiwi-editor .ProseMirror,
 html[data-kiwi-theme='grand-line'] .prose-wiki,
 html[data-kiwi-theme='grand-line'] .markdown-view {
   font-family: var(--op-serif);
-}
-
-html[data-kiwi-theme='grand-line'] .kiwi-editor .ProseMirror > p:not(:empty):first-of-type::first-letter {
-  float: left;
-  margin: 0.04em 0.12em 0 0;
-  color: var(--op-red);
-  font-family: var(--op-serif);
-  font-size: 3.1em;
-  font-weight: 900;
-  line-height: 0.82;
 }
 
 /* 标题：书名号式的粗衬线 + 朱红分栏记号。 */
@@ -1539,9 +1505,67 @@ html[data-kiwi-theme='grand-line'] main > .animate-fade-up:not([class*='space-y-
   box-shadow: var(--op-hard-sm);
 }
 
+/* 轻量阅读模式：超长正文走 MarkdownView 时也铺一张悬赏令纸，
+   避免正文直接压在漫画背景上。 */
+html[data-kiwi-theme='grand-line'] .note-reading-sheet {
+  border: 1px solid rgb(23 19 15 / 0.55) !important;
+  border-radius: 2px !important;
+  padding: 2.4rem 2.6rem 2.8rem;
+  background-color: var(--op-paper) !important;
+  background-image:
+    repeating-linear-gradient(0deg, rgb(23 19 15 / 0.018) 0 1px, transparent 1px 3px),
+    var(--op-halftone-soft) !important;
+  background-size: auto, 13px 13px !important;
+  box-shadow:
+    0 0 0 1px rgb(23 19 15 / 0.2),
+    5px 5px 0 rgb(23 19 15 / 0.14),
+    0 34px 70px -46px rgb(23 19 15 / 0.55) !important;
+}
+html[data-kiwi-theme='grand-line'] .note-reading-sheet .markdown-view {
+  color: var(--op-ink-soft);
+}
+
+/* 笔记信息侧栏：新闻纸剪报，不再让漫画背景透出来抢文字。 */
+html[data-kiwi-theme='grand-line'] .note-info-panel {
+  border-left: 3px solid var(--op-ink);
+  background-color: rgb(250 244 228 / calc(0.96 * var(--theme-surface-opacity))) !important;
+  background-image: var(--op-halftone-soft);
+  background-size: 12px 12px;
+  box-shadow: -4px 0 0 rgb(23 19 15 / 0.16);
+}
+html[data-kiwi-theme='grand-line'] .note-info-panel > div:first-child {
+  background-color: rgb(250 244 228 / 0.97) !important;
+  border-bottom: 2px solid var(--op-keyline) !important;
+}
+html[data-kiwi-theme='grand-line'] .note-info-panel .info-title {
+  color: var(--op-ink) !important;
+  font-family: var(--op-mono);
+  letter-spacing: 0.08em;
+}
+html[data-kiwi-theme='grand-line'] .note-info-panel .info-row dt {
+  color: var(--op-ink-soft) !important;
+}
+html[data-kiwi-theme='grand-line'] .note-info-panel .info-row dd {
+  color: var(--op-ink) !important;
+}
+
+/* 学习分析（计划 / 图谱 / 周报合并页）整列铺稿纸。 */
+html[data-kiwi-theme='grand-line'] main > .study-group {
+  padding: 1.15rem 1.2rem 1.35rem;
+  border: 1px solid var(--op-keyline);
+  border-radius: 3px;
+  background-color: rgb(250 244 228 / calc(0.9 * var(--theme-surface-opacity)));
+  background-image: var(--op-halftone-soft);
+  background-size: 12px 12px;
+  box-shadow: var(--op-hard-sm);
+}
+
 /* ---------- 小屏：悬赏令报头收窄，避免挤压正文 ---------- */
 
 @media (max-width: 767px) {
+  html[data-kiwi-theme='grand-line'] .note-reading-sheet {
+    padding: 1.25rem 1rem 1.8rem;
+  }
   html[data-kiwi-theme='grand-line'] .kiwi-editor:not(.kiwi-editor-docx) .editor-sheet {
     padding-top: 4rem !important;
   }

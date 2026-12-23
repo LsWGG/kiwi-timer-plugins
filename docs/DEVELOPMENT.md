@@ -1,6 +1,7 @@
 # 开发说明
 
-本文描述本仓库组件插件的实现契约、状态模型与本地验证方式。现有两个计时器是首批插件，后续插件沿用同一契约；上游完整规范见
+本文描述本仓库组件插件的实现契约、状态模型与本地验证方式。现有番茄钟、倒计时、
+时间轴与计算器插件，后续插件沿用同一契约；上游完整规范见
 Kiwi 仓库的 [`docs/PLUGIN_SPEC.md`](https://github.com/LsWGG/Kiwi/blob/main/docs/PLUGIN_SPEC.md)。
 
 ## 1. 环境与命令
@@ -20,11 +21,12 @@ npm run package    # 校验并生成 dist/<key>-<version>.zip
 plugins/pomodoro/
   plugin.json    # manifest：元信息、区块定义、default_props、pinnable
   index.js       # 入口 ESM，导出 setup(host)
-  style.css      # 区块样式，颜色使用 --kiwi-* 变量
+  style.css      # 区块样式，颜色使用 --theme-* 令牌
   README.md      # 用户安装说明
-plugins/countdown/  # 同上（支持时长 / 指定时刻与结束提示音）
-plugins/timeline/   # 竖向时间轴（嵌入正文，不置顶）
-themes/grand-line/  # 主题插件：plugin.json、theme.css、assets/
+plugins/countdown/   # 同上（支持时长 / 指定时刻与结束提示音）
+plugins/timeline/    # 竖向时间轴（嵌入正文，不置顶）
+plugins/calculator/  # 计算器（公式、历史、可置顶）
+themes/<key>/       # 主题插件：plugin.json、theme.css、assets/（如 grand-line、neon-hush、ink-tail）
 scripts/package.mjs # 校验与打包（自动发现 plugins/ 与 themes/ 下的新目录）
 ```
 
@@ -36,7 +38,7 @@ scripts/package.mjs # 校验与打包（自动发现 plugins/ 与 themes/ 下的
 |---|---|---|
 | `manifest_version` | `1` | 当前唯一支持的版本 |
 | `kind` | `component` | 组件插件 |
-| `key` | `pomodoro` / `countdown` / `timeline` | 全局唯一，安装后不可修改 |
+| `key` | `pomodoro` / `countdown` / `timeline` / `calculator` | 全局唯一，安装后不可修改 |
 | `name` | 番茄钟 / 倒计时 | 显示名称 |
 | `version` | 语义化版本 | 与 `package.json`、CHANGELOG、zip 文件名同步 |
 | `entry` | `index.js` | 包内相对路径 |
@@ -50,7 +52,7 @@ scripts/package.mjs # 校验与打包（自动发现 plugins/ 与 themes/ 下的
 | `type` | 区块类型，最终标识为 `<key>:<type>` |
 | `label` / `icon` / `description` / `category` | 斜杠菜单展示信息 |
 | `default_props` | 首次插入时的 props；必须是可 JSON 序列化的对象 |
-| `pinnable` | 允许置顶为全局浮窗；当前两个计时器固定为 `true`，后续插件按区块决定 |
+| `pinnable` | 允许置顶为全局浮窗；当前番茄钟、倒计时与计算器固定为 `true`，后续插件按区块决定 |
 
 `pinnable` 是宿主能力，插件代码无需为浮窗做适配：浮窗使用同一套组件与 props，
 `updateProps` 仍是唯一交互入口。浮窗状态保存在浮窗自己的 props（localStorage）中，
@@ -108,7 +110,7 @@ export function setup(host) {
 
 ## 5. 状态模型
 
-两个插件采用相同的计时模型：
+两个计时器采用相同的计时模型：
 
 - `running` 表示是否运行，`endsAt` 是**绝对毫秒时间戳**，`remaining` 是暂停时的剩余秒数。
 - 运行时剩余时间由 `endsAt - Date.now()` 推导，因此刷新页面、切换路由、浮窗重挂载都能接续。
@@ -163,20 +165,41 @@ export function setup(host) {
 时间轴只在编辑标题 / 时间 / 摘要 / 正文、增删时间点、切换关键节点时写入 props；
 展开 / 收起是组件本地状态，不触发自动保存。
 
+计算器 props：
+
+| 字段 | 范围 / 取值 | 说明 |
+|---|---|---|
+| `expression` | ≤ 200 字符 | 当前输入框中的公式 |
+| `history` | 数组，最多 40 项 | 计算历史，最新在前 |
+| `history[].id` | ≤ 64 字符 | 记录 id |
+| `history[].expression` | ≤ 200 字符 | 公式 |
+| `history[].result` | ≤ 40 字符 | 结果文本 |
+| `history[].at` | 毫秒时间戳 | 计算时间 |
+
+计算器用递归下降解析器求值，不使用 `eval` / `Function`；支持 `+ - * / ^ %`、括号、
+`pi` / `e`、`sqrt` / `abs` / `round` / `floor` / `ceil` / `ln` / `log` / `sin` / `cos` / `tan`
+与 `√` 前缀根号。输入时实时预览，按 Enter 或「=」写入历史；表达式在停止输入 500ms
+或失焦后写入 props。
+
 ## 6. 主题
 
-颜色必须来自 Kiwi 主题变量（RGB 三元组），不要写死品牌色：
+颜色必须来自 Kiwi 主题令牌（RGB 三元组），不要写死品牌色或浅色底：
 
 ```css
 .kiwi-pomodoro {
-  background: rgb(var(--kiwi-500) / 0.08);
-  border-color: rgb(var(--kiwi-500) / 0.35);
-  color: rgb(var(--kiwi-700));
+  --plugin-surface: var(--theme-surface, 255 255 255);
+  --plugin-border: var(--theme-border, 226 232 240);
+  --plugin-accent: var(--theme-accent, 90 85 199);
+  --plugin-text: var(--theme-text-strong, 51 65 85);
+  background: rgb(var(--plugin-surface) / var(--theme-surface-opacity, 1));
+  border-color: rgb(var(--plugin-border));
+  color: rgb(var(--plugin-text));
 }
 ```
 
-需要强调色时使用 `--kiwi-400` / `--kiwi-500` / `--kiwi-600`，并在亮色、暗色与学习模式
-主题下分别检查对比度。不要在插件内定义全局 `:root` 变量。
+强调色浅底使用 `rgb(var(--theme-accent) / 0.1~0.16)`；深色主题用
+`html[data-kiwi-theme-mode='dark']` 覆盖语义色。不要使用固定的 `--kiwi-50` …
+`--kiwi-900` 色阶做底色，也不要在插件内定义全局 `:root` 变量。
 
 ## 7. 打包规则
 
@@ -184,7 +207,7 @@ export function setup(host) {
 
 - `manifest_version === 1`、`kind === "component"`、`key` 匹配 `^[a-z0-9][a-z0-9-]{1,63}$`
 - `version` 为语义化版本，`blocks` 非空且 `type` 不重复
-- `pinnable` 若声明必须是布尔值；当前 `pomodoro` / `countdown` 必须为 `true`
+- `pinnable` 若声明必须是布尔值；当前 `pomodoro` / `countdown` / `calculator` 必须为 `true`
 - 必需文件存在；入口 ≤ 2 MB，样式 ≤ 512 KB
 - zip 内文件位于**根目录**，不嵌套目录
 - `themes/<key>/` 按 `kind === "theme"` 校验：`entry` / `blocks` 为空，颜色只允许
@@ -197,11 +220,12 @@ export function setup(host) {
 1. `npm run package`，得到 `dist/<key>-<version>.zip`。
 2. 在 Kiwi「设置 → 插件与区块」导入；若已安装同 key，确认覆盖安装并保留启用状态。
 3. 在编辑器中输入 `/番茄钟` 或 `/倒计时`，检查插入、开始 / 暂停 / 重置、时长调整。
-4. 运行中刷新页面或切换笔记，确认剩余时间接续而非重置。
-5. 从插件卡片图钉菜单、预览弹窗「置顶」、区块工具条或 `Ctrl / ⌘ + K` 各置顶一次，
+4. 插入 `/计算器`，检查四则 / 括号 / 函数、实时预览、历史点击回填与清空。
+5. 运行中刷新页面或切换笔记，确认剩余时间接续而非重置。
+6. 从插件卡片图钉菜单、预览弹窗「置顶」、区块工具条或 `Ctrl / ⌘ + K` 各置顶一次，
    确认浮窗可拖动、缩放，重复置顶只聚焦而不重置。
-6. 在阅读视图与公开分享页检查按钮隐藏、计时仍按时间戳推进。
-7. 覆盖安装回 1.0.0 可验证旧版本兼容性；测试完再装回当前版本。
+7. 在阅读视图与公开分享页检查按钮隐藏、计时仍按时间戳推进。
+8. 覆盖安装回 1.0.0 可验证旧版本兼容性；测试完再装回当前版本。
 
 ## 9. 提交约定
 

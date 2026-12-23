@@ -1,0 +1,58 @@
+{
+  "manifest_version": 1,
+  "kind": "theme",
+  "key": "ink-tail",
+  "name": "雪落墨尾",
+  "version": "1.0.0",
+  "description": "罗小黑冬季高定主题：淡紫雪原、墨尾黑猫与薄荷绿耳尖，雪地爪印、黑咻标记与手绘线稿构成动漫简约的纸张界面。",
+  "author": "Kiwi",
+  "icon": "palette",
+  "homepage": "https://github.com/LsWGG/kiwi-timer-plugins",
+  "entry": "",
+  "style": "theme.css",
+  "blocks": [],
+  "theme": {
+    "mode": "light",
+    "colors": {
+      "app.background": "#f1f2fc",
+      "surface.background": "#fcfcff",
+      "surface.muted": "#eef0fb",
+      "surface.strong": "#e0e5f6",
+      "border.subtle": "#e9ecf9",
+      "border.default": "#d3daf0",
+      "border.strong": "#aeb9d6",
+      "text.primary": "#15181f",
+      "text.strong": "#07080b",
+      "text.secondary": "#343b4a",
+      "text.muted": "#596276",
+      "text.subtle": "#7b859b",
+      "text.faint": "#b5bdd0",
+      "accent": "#2a7365",
+      "accent.foreground": "#f7fffc",
+      "status.success": "#1f7a55",
+      "status.warning": "#8f5f12",
+      "status.danger": "#a63a52",
+      "status.info": "#2c6e96"
+    },
+    "background": {
+      "image": "assets/background.webp",
+      "video": "assets/background.mp4",
+      "size": "cover",
+      "position": "center 44%",
+      "repeat": "no-repeat",
+      "dim": 0.02,
+      "blur": 0
+    },
+    "surface": {
+      "opacity": 0.78,
+      "blur": 26,
+      "radius": 18
+    },
+    "typography": {
+      "body": "\"Quicksand\", \"Noto Sans CJK SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "heading": "\"Quicksand\", \"Noto Sans CJK SC\", \"PingFang SC\", sans-serif",
+      "mono": "\"JetBrains Mono\", \"Cascadia Code\", Menlo, Consolas, monospace"
+    },
+    "preview": "assets/preview.webp"
+  }
+}

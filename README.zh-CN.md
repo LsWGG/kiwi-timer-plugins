@@ -12,7 +12,7 @@
 
 <p align="center">
   <img alt="Kiwi 组件插件" src="https://img.shields.io/badge/Kiwi-component%20plugin-6f72dc" />
-  <img alt="版本" src="https://img.shields.io/badge/version-1.7.0-0ea5e9" />
+  <img alt="版本" src="https://img.shields.io/badge/version-1.10.0-0ea5e9" />
   <img alt="可置顶" src="https://img.shields.io/badge/pinnable-global%20floating%20window-f59e0b" />
   <img alt="许可" src="https://img.shields.io/badge/license-all%20rights%20reserved-64748b" />
 </p>
@@ -24,11 +24,11 @@
 启用后才会在浏览器中执行；主题包不执行 JavaScript。本仓库是这些插件与主题的长期
 维护入口，统一提供校验、打包、版本、发布记录与文档。
 
-当前提供**番茄钟**、**倒计时**与**时间轴**三个插件，以及**伟大航路**、**墨霞**、
-**霓虹禁语**、**例会**、**晴野**五个主题。两个计时区块声明了 `pinnable: true`，
+当前提供**番茄钟**、**倒计时**、**时间轴**与**计算器**四个插件，以及**伟大航路**、
+**霓虹禁语**与**雪落墨尾**三个主题。两个计时区块和计算器声明了 `pinnable: true`，
 因此可以从插件卡片、预览弹窗、编辑器区块工具条或 `Ctrl / ⌘ + K` 命令面板直接置顶为
-全局浮窗，**不需要先创建或插入笔记**；切换路由、刷新页面后计时继续。时间轴是嵌入正文的
-区块，不参与置顶。
+全局浮窗，**不需要先创建或插入笔记**；切换路由、刷新页面后计时继续，计算器的
+输入与历史保存在浮窗自己的 props 中。时间轴是嵌入正文的区块，不参与置顶。
 
 后续新插件会继续放在 `plugins/` 下，沿用同一套契约。置顶是**区块级**能力，不是仓库级
 承诺：分栏卡片等嵌入正文的区块可以保持仅插入形态。
@@ -40,11 +40,14 @@
 | 番茄钟 | `pomodoro` | `pomodoro` | 25 分钟专注 / 5 分钟休息循环，开始 / 暂停 / 跳过 / 重置，完成轮数统计，可调时长 | 支持 |
 | 倒计时 | `countdown` | `countdown` | 按时长或指定年月日时分秒倒计时，1 / 5 / 10 / 25 / 60 分钟预设，结束提示音，完成次数统计 | 支持 |
 | 时间轴 | `timeline` | `timeline` | 竖向时间轴，时间点可展开写富文本笔记（含待办勾选框）、收起看摘要，关键节点高亮，自由增删 | 不支持 |
+| 计算器 | `calculator` | `calculator` | 四则运算、括号、幂、百分号与常用函数（`sqrt` / `abs` / `round` / `ln` / `log` / 三角函数），实时预览结果，点击历史回填公式或结果 | 支持 |
 
 两个计时器都用绝对时间戳 `endsAt` 保存运行状态，关闭笔记或刷新页面不会重置；
 只在开始、暂停、重置、结束等状态变化时写入 props，不会每秒触发自动保存。时间轴把
 时间点保存在 `props.points` 中，展开 / 收起是组件本地状态，仅在编辑内容时写入 props。
 时间点正文以 Markdown 存储，并复用宿主提供的 `host.components.NoteEditor` 富文本编辑器。
+计算器用自研递归下降解析器求值（不使用 `eval`），历史保存在 `props.history`（最多 40 条），
+当前表达式在停止输入 500ms 或失焦后写入 props，不会每按一个键就触发自动保存。
 
 ## 主题
 
@@ -54,11 +57,9 @@
 
 | 主题 | Key | 明暗 | 说明 | 版本 |
 |---|---|---|---|---|
-| 伟大航路 | `grand-line` | 亮色 | 海贼王 WANTED 悬赏令：循环背景视频、随包 Bangers / Pirata One 字体、草帽骷髅旗、航海罗盘水印，全组件覆盖 | 1.0.4 |
-| 墨霞 | `ink-dusk` | 亮色 | 墨画夕阳壁纸，宣纸暖白面板，朱砂点睛，鎏金细线与宋体排版 | 1.0.0 |
-| 霓虹禁语 | `neon-hush` | 暗色 | 赛博终端：2560×1440 循环背景视频，洋红 / 电光青霓虹与深色玻璃面板 | 1.1.0 |
-| 例会 | `pixel-huddle` | 亮色 | 像素卡通会议室：奶油网格纸、炭墨描边与橙红强调色 | 1.0.4 |
-| 晴野 | `sunny-meadow` | 亮色 | 日系治愈风景：晴空、花野与雪山，柔光玻璃面板 | 1.0.3 |
+| 伟大航路 | `grand-line` | 亮色 | 海贼王 WANTED 悬赏令：循环背景视频、随包 Bangers / Pirata One 字体、草帽骷髅旗、航海罗盘水印，全组件覆盖 | 1.0.6 |
+| 霓虹禁语 | `neon-hush` | 暗色 | 赛博终端：2560×1440 循环背景视频，洋红 / 电光青霓虹与深色玻璃面板 | 1.1.2 |
+| 雪落墨尾 | `ink-tail` | 亮色 | 罗小黑冬季高定：1440p 雪原动态壁纸、墨色猫影 / 黑咻 / 爪印、薄荷耳尖与毛玻璃，表格笔记为雪地账本 UI | 1.0.0 |
 
 主题源码位于 `themes/<key>/`（`plugin.json` + `theme.css` + `assets/`），与组件插件
 共用同一套校验与打包脚本，产物为 `dist/<key>-<version>.zip`。完整规范见
@@ -88,16 +89,17 @@
 
 ## 安装
 
-1. 下载或构建 `dist/pomodoro-1.2.0.zip` / `dist/countdown-1.4.1.zip` / `dist/timeline-1.2.0.zip`。
+1. 下载或构建 `dist/pomodoro-1.2.0.zip` / `dist/countdown-1.4.1.zip` /
+   `dist/timeline-1.2.0.zip` / `dist/calculator-1.0.0.zip`。
 2. 打开 Kiwi「设置 → 插件与区块 → 导入插件」，选择 zip。
 3. 启用插件。
-4. 在编辑器中输入 `/番茄钟`、`/倒计时` 或 `/时间轴` 插入；计时器也可以直接从插件卡片、
-   预览弹窗或 `Ctrl / ⌘ + K` 命令面板置顶。
+4. 在编辑器中输入 `/番茄钟`、`/倒计时`、`/时间轴` 或 `/计算器` 插入；计时器与计算器
+   也可以直接从插件卡片、预览弹窗或 `Ctrl / ⌘ + K` 命令面板置顶。
 
 同 key 再次导入会原地更新并保留启用状态。
 
 主题走独立入口：在「设置 → 主题 → 导入主题」选择 zip，再启用主题卡片。例如
-`dist/grand-line-1.0.4.zip`、`dist/ink-dusk-1.0.0.zip`。
+`dist/grand-line-1.0.6.zip`、`dist/neon-hush-1.1.2.zip`、`dist/ink-tail-1.0.0.zip`。
 
 ## 目录结构
 
@@ -105,10 +107,13 @@
 kiwi-timer-plugins/
 ├── plugins/
 │   ├── pomodoro/          # plugin.json、index.js、style.css、README.md
-│   └── countdown/
+│   ├── countdown/
+│   ├── timeline/
+│   └── calculator/
 ├── themes/
 │   ├── grand-line/        # plugin.json、theme.css、assets/、README.md
-│   └── ink-dusk/
+│   ├── neon-hush/
+│   └── ink-tail/
 ├── docs/
 │   ├── assets/screenshots/
 │   ├── DEVELOPMENT.md     # 运行时契约与实现说明
@@ -135,7 +140,7 @@ npm run package    # 为每个组件插件与主题生成 dist/<key>-<version>.z
 - `plugin.json`、`index.js`、`style.css`、`README.md` 位于 zip 根目录。
 - 入口脚本 ≤ 2 MB，样式 ≤ 512 KB，整包 ≤ 5 MB。
 - `key` 匹配 `^[a-z0-9][a-z0-9-]{1,63}$`，安装后不可修改。
-- 番茄钟与倒计时的区块保持 `pinnable: true`，由校验脚本强制；新插件可按区块自行决定。
+- 番茄钟、倒计时与计算器的区块保持 `pinnable: true`，由校验脚本强制；新插件可按区块自行决定。
 
 运行时契约、props 持久化、主题变量与置顶行为见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)；
 上游规范见 [Kiwi `docs/PLUGIN_SPEC.md`](https://github.com/LsWGG/Kiwi/blob/main/docs/PLUGIN_SPEC.md)。
